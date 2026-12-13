@@ -2,61 +2,45 @@
 
 **Product Growth & Analytics Lead** in fintech, on P2P Payment and Social Payment products.
 
-- Lead growth data and analytics end to end, with Product, Growth, Marketing and Data Engineering.
-- Built the product's data foundation: datamart, daily pipelines, a self-serve semantic layer and dashboards.
-- Diagnose funnel, retention and lifecycle; assess feature impact with causal inference and predictive modeling.
-- Fan of no-code analytics; passionate about learning AI.
+I make product numbers something a business team can trust and use without waiting for an analyst. This page shows four problems I ran into, what I built for each, and what got better.
 
-## Case studies in this repository
+## The problem space
 
-Both are written up from real work. All code here is rewritten from scratch on synthetic data; no company code, schema or numbers are included.
+Growth decisions were slowed down by four things, none of which raised an error:
 
-| Case study | What it shows | Run |
+| # | Problem | Why it mattered |
 |---|---|---|
-| [**Product datamart**](product-datamart/) | Modeling a payments ledger for growth analytics: four layers, a grain contract for every table, six data traps fixed once at the right layer, pipeline design, safe schema changes, governance | `python product-datamart/run.py` builds the model, runs 12 tests and compares a naive query with the modeled table; `mutation_check.py` breaks the model on purpose to prove the tests catch it |
-| [**Insight Hub**](insight-hub/) | An internal analytics product: a user-research hub, a semantic cube for self-serve pivots without estimated numbers, and a daily self-checking dashboard | `python insight-hub/examples/cube/build_cube.py` builds a K=3 cube in one scan and self-checks it |
+| 1 | **Two places, two numbers.** Every analyst handled the raw ledger's quirks in their own query. | Summing overlapping groups inflated active users by about 1%. A re-computed "new user" flag overstated new users 2 to 3 times. Meetings went to reconciling, not deciding. |
+| 2 | **Self-serve numbers were partly estimates.** About a third of the pivot fields were derived from fixed ratios; two of three products had no real numbers at all. | Teams acted on figures that looked exact and were not. |
+| 3 | **Reports were refreshed by hand and compared unlike periods.** A half month was set against a full month. | A growing month could read as a steep drop. The freshest number depended on who had time to rerun it. |
+| 4 | **User research was not reusable.** Interviews were transcribed by hand; findings sat in slides with no source. | Slow to produce, impossible to search, and the same questions were researched again. |
 
-```mermaid
-flowchart LR
-    Q1[(Ledger · profiles<br/>app events)] --> DM[Product datamart]
-    DM --> M[Monitor view<br/>for Business team]
-    DM --> C[CRM Growth<br/>Segmentation]
-    DM --> H[Insight Hub for<br/>self-serve Analytics]
-    H --> H1[Semantic<br/>analytics cube]
-    H --> H2[Qualitative<br/>Insight dictionary]
-    Q2[(Interviews<br/>surveys)] --> H2
-```
+## What I built, and what changed
 
-The **Product datamart** case study covers the middle box. The **Insight Hub** case study covers the self-serve branch and the monitor view.
+| # | Solution | Before → after |
+|---|---|---|
+| 1 | **[Product datamart](product-datamart/)**: a layered model where each data trap is fixed once, each table has one stated grain, and each metric has one tested definition. | Many private queries → one table per question, reconciled to an independent count. In the demo, a naive query on the raw ledger misses 12% of users and two whole months; the model does not. A heavy assignment step went from over 30 minutes to under 5. |
+| 2 | **[Semantic analytics cube](insight-hub/docs/02-semantic-cube.md)**: every combination of up to three dimensions is computed in the warehouse in one scan; the app only looks numbers up and never adds distinct counts. | Estimated fields: about a third → none. A cell is exact or says "no number". One scan instead of one query per combination; a pivot is a dictionary lookup. |
+| 3 | **[Monitor view](insight-hub/docs/03-dashboard-generator.md)**: generators run every morning, cut every month at the same day count, and pass a five-layer quality gate before deploy. | Manual reruns → zero manual steps. Like-for-like windows by default. A failed check stops the release, so viewers see yesterday's number, not a wrong one. |
+| 4 | **[Qualitative insight dictionary](insight-hub/docs/04-user-insight-hub.md)**: long audio is transcribed with speakers separated; each finding is stored with its quote, source, confidence and reviewer. | Hand transcription → an automated transcript per interview. Findings in slides → a searchable library where every insight points to its evidence. |
 
-Requirements for the examples: Python 3.10+ and `pip install -r requirements.txt` (only DuckDB). The TypeScript example runs on Node 22+ with `--experimental-strip-types`.
+The same model also feeds CRM growth segmentation and a monthly-active-user forecast the growth team uses to track targets mid-month. Built between July and December 2026.
 
-## Other work
+## How the pieces fit
 
-| Project | What it is |
+![Inputs, product datamart, and the three uses: monitor view, CRM growth segmentation, Insight Hub with the semantic cube and the qualitative insight dictionary](assets/overview.svg)
+
+## See it run
+
+All code here is rewritten from scratch on synthetic data. No company code, schema or numbers are included.
+
+| Command | What you see |
 |---|---|
-| **MAU forecasting and KPI tracking** | The model the growth team uses mid-month: tracks KPI attainment, splits budget across growth tactics, lets the team re-forecast on their own |
-| **Analytics workspace tooling** | Guardrails that keep analysis consistent: a rule registry with stable IDs, a fact table with source and date, a SQL linter with regression tests, pre-deploy checks |
+| `python product-datamart/run.py` | The model built layer by layer, 12 tests, then the naive query next to the modeled table |
+| `python product-datamart/mutation_check.py` | The model broken on purpose five ways, each caught by a named test |
+| `python insight-hub/examples/cube/build_cube.py` | A K=3 cube built in one scan, with self-checks, and how much summing would have double counted |
 
-## Timeline
-
-The work behind these case studies ran from mid-2026 to the end of 2026. The case studies in this repository were written up in December 2026 to bring it together in one place.
-
-| When | Milestone |
-|---|---|
-| Jul 2026 | First deploy of Insight Hub: research hub and survey tools |
-| Aug 2026 | Product dashboard live with daily auto-refresh; cube design chosen over estimated numbers; five-tab dashboard structure fixed; automated QA of the app |
-| Sep 2026 | Data flow documented; dashboard ported to a BI tool as a second surface |
-| Oct 2026 | Core datamart rebuilt as layered model (entity, lifecycle, events); full-app QC; current production release of Insight Hub |
-| Nov 2026 | Naming convention and column renames across the model; pipeline regrouped by cluster; SQL linter with regression tests; schema docs generated from code |
-| Dec 2026 | Definition and context registry; this write-up |
-
-## How I work
-
-- **One number per question.** Definitions live in one layer, are tested, and every consumer reads the same table.
-- **Fix data traps once, low in the stack.** Identity resolution, duplicates and status meaning are settled in core so no analyst has to remember them.
-- **Prove it before it ships.** Grain tests, reconciliation to an independent source, a SQL linter with regression tests, and a quality gate that stops a deploy instead of showing a wrong number.
-- **Challenge the hypothesis before proving it**, and keep output tables close to the data so patterns show before conclusions.
+Needs Python 3.10+ and `pip install -r requirements.txt` (only DuckDB).
 
 ## Stack
 

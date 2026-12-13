@@ -44,6 +44,14 @@ flowchart LR
 
 The key decision: **viewers never query the warehouse.** All numbers are computed once each morning, checked, and shipped with the app as static data. A filter click is a lookup, not a query.
 
+## What changed
+
+| Area | Before | After |
+|---|---|---|
+| User research | Hand transcription; findings in slides | Automated, speaker-separated transcripts; every insight stored with quote, source, confidence and reviewer |
+| Self-serve analytics | About a third of fields estimated from fixed ratios | No estimates: a cell is exact or says "no number"; one warehouse scan per cube; pivots answered by lookup |
+| Performance reporting | Manual refresh; half month against full month | Refreshed every morning with zero manual steps; same-day-count windows; a failed check stops the deploy |
+
 ## Read the case study
 
 | # | Document | What you will find |

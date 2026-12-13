@@ -31,6 +31,16 @@ flowchart LR
 
 **Rule of the model:** each trap is fixed exactly once, in the lowest layer that can fix it. Nothing above that layer is allowed to know the trap existed.
 
+## What changed
+
+| Before | After |
+|---|---|
+| Each analyst handled the traps in their own query; totals differed between reports | Each trap fixed once in the core layer; one table per question, reconciled to an independent count |
+| "New user" re-computed locally, overstating new users 2 to 3 times | One lifecycle table; a linter rule blocks local re-computation |
+| Overlapping groups summed, inflating active users by about 1% | Totals always computed directly, never summed from groups |
+| A heavy per-user assignment step ran over 30 minutes | Under 5 minutes, by keeping one value per group instead of sorting every row |
+| Schema changes broke readers without an error | Grain tests, reconciliation tests and a five-question review on every upstream change |
+
 ## Run it
 
 ```bash
