@@ -18,29 +18,7 @@ This folder is a write-up of the architecture and the core mechanisms. It contai
 
 ## The approach in one diagram
 
-```mermaid
-flowchart LR
-    subgraph Sources
-        DW[(Data warehouse<br/>BigQuery)]
-        RS[Interviews · surveys]
-    end
-    subgraph Nightly["Every morning (orchestrator)"]
-        G[Generators<br/>Python + SQL] --> Q{Quality gate<br/>5 layers}
-        Q -- pass --> B[Build + deploy]
-        Q -- fail --> X[Stop, keep yesterday's data]
-    end
-    subgraph App["Web app (Vercel)"]
-        FE[React SPA<br/>dashboard · cube space · research]
-        API[Express API<br/>auth · roles · features]
-        ST[(Postgres + object storage)]
-    end
-    DW --> G
-    B --> FE
-    RS --> API
-    FE <--> API
-    API <--> ST
-    LLM[LLM assistants<br/>via MCP] -- asker's own token --> API
-```
+![Architecture: warehouse, morning generators with a quality gate, web app, research inputs and LLM access](assets/architecture.svg)
 
 The key decision: **viewers never query the warehouse.** All numbers are computed once each morning, checked, and shipped with the app as static data. A filter click is a lookup, not a query.
 

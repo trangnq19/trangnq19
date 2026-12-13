@@ -2,17 +2,7 @@
 
 One daily DAG builds the whole model. Tasks are grouped by cluster, and groups run in dependency order:
 
-```mermaid
-flowchart LR
-    W[0 · wait for sources] --> C[1 · core entity]
-    C --> A[2 · user attributes]
-    C --> E[3 · events and traffic]
-    C --> G[4 · growth tactics + attribution]
-    E --> G
-    C & E & G --> F[5 · serving tables]
-    A --> S[6 · segments]
-    F --> R[7 · reports]
-```
+![Daily pipeline task groups in dependency order](../assets/pipeline.svg)
 
 ## Waiting for late sources
 

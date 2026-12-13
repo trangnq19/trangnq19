@@ -21,13 +21,7 @@ When every analyst handles these in their own query, every query gives a differe
 
 ## The design in one picture
 
-```mermaid
-flowchart LR
-    R[(raw<br/>source-owned)] --> C[core<br/>one row per real-world thing<br/>every trap resolved once]
-    C --> D[derived<br/>behavior over time<br/>user-month · lifecycle · account-month]
-    D --> S[serving<br/>wide tables, no new logic]
-    S --> U1[dashboards] & U2[cube tool] & U3[chat reports] & U4[CRM segments] & U5[forecast]
-```
+![Layers: raw, core, derived, serving, then dashboards, cube tool, chat reports, CRM segments and forecast](assets/layers.svg)
 
 **Rule of the model:** each trap is fixed exactly once, in the lowest layer that can fix it. Nothing above that layer is allowed to know the trap existed.
 

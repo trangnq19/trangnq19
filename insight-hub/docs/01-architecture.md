@@ -13,26 +13,7 @@
 
 ## How a request flows
 
-```mermaid
-sequenceDiagram
-    participant U as Viewer
-    participant E as Edge middleware
-    participant S as Static host
-    participant A as API function
-    participant D as Postgres
-
-    U->>S: GET / (app shell, no data)
-    U->>A: POST /api/login
-    A->>D: check user, role, enabled features
-    A-->>U: session cookie (signed token, 7 days)
-    U->>E: GET /assets/data-*.js (number chunk)
-    E->>E: verify token signature and expiry
-    E-->>U: chunk, or 401
-    U->>A: GET /api/insights (Bearer token)
-    A->>A: role check + feature check
-    A->>D: query
-    A-->>U: JSON
-```
+![Request flow: login, session check at the edge before a data chunk is served, role and feature checks in the API](../assets/request-flow.svg)
 
 ## Protecting the numbers
 
@@ -56,10 +37,6 @@ Features are stored per user, so a stakeholder can see the dashboard without see
 
 ## Deploy
 
-```mermaid
-flowchart LR
-    G[Generators] --> F[Data files in the repo] --> C{Quality gate} -- pass --> B[vite build] --> V[Deploy]
-    C -- fail --> S[Stop. Live site keeps yesterday's build]
-```
+![Deploy flow: generators, data files, quality gate, build, deploy; a failed gate keeps the previous build](../assets/deploy.svg)
 
 Data and code ship together in one build. That makes every deploy reproducible: a given build always shows the same numbers, and rolling back code also rolls back data.

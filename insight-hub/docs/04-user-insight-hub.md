@@ -8,17 +8,7 @@ Turns interviews and surveys into a searchable library of structured, sourced in
 
 **Constraint:** the API runs as a serverless function with a request body limit of a few megabytes and an execution limit of a few minutes. A one-hour recording is tens of megabytes and takes longer than that to transcribe.
 
-```mermaid
-flowchart LR
-    A[Browser] -- 1. upload directly --> B[(Object storage)]
-    A -- 2. measure duration --> C{Short?}
-    C -- yes --> T1[Transcribe in one call]
-    C -- no --> S[3. Split function<br/>ffmpeg: mono · 16 kHz · fixed-length segments]
-    S --> B
-    B -- 4. signed link, 1 h expiry --> T[Transcription API<br/>with speaker diarization]
-    T --> W[5. Two workers in parallel<br/>save a draft after each segment]
-    W --> R[Transcript editor]
-```
+![Audio pipeline: direct upload, split long audio, signed link, transcription with speaker separation, drafts saved per segment](../assets/audio-pipeline.svg)
 
 | Step | Why |
 |---|---|
