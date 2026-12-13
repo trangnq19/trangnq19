@@ -1,6 +1,6 @@
 # Hi, I'm Trent
 
-**Product Growth & Analytics Lead** at a leading e-wallet in Vietnam, on the P2P Payment and Social Payment products.
+**Product Growth & Analytics Lead** in fintech, on P2P Payment and Social Payment products.
 
 - Lead growth data and analytics end to end, with Product, Growth, Marketing and Data Engineering.
 - Built the product's data foundation: datamart, daily pipelines, a self-serve semantic layer and dashboards.
@@ -18,16 +18,16 @@ Both are written up from real work. All code here is rewritten from scratch on s
 
 ```mermaid
 flowchart LR
-    Q1[(Quantitative<br/>ledger · profiles · app events)] --> DM[Product datamart<br/>core → derived → serving<br/><i>tests · SQL linter · quality gate</i>]
-    DM --> O1[Chat reports<br/>daily digest]
-    DM --> O2[CRM segments<br/>act on users]
-    DM --> O3[MAU forecast<br/>plan and track KPI]
-    DM --> D1[Insight Hub · Dashboard<br/>monitor performance]
-    DM --> D2[Insight Hub · Cube space<br/>explore with self-serve pivots]
-    Q2[(Qualitative<br/>interviews · surveys)] ---> D3[Insight Hub · Research hub<br/>understand users]
+    Q1[(Ledger · profiles<br/>app events)] --> DM[Product datamart]
+    DM --> M[Monitor view<br/>for Business team]
+    DM --> C[CRM Growth<br/>Segmentation]
+    DM --> H[Insight Hub for<br/>self-serve Analytics]
+    H --> H1[Semantic<br/>analytics cube]
+    H --> H2[Qualitative<br/>Insight dictionary]
+    Q2[(Interviews<br/>surveys)] --> H2
 ```
 
-Read left to right. Every input goes to exactly one place, and every output serves one purpose. The **Product datamart** case study covers step 2; the **Insight Hub** case study covers the three boxes inside the app.
+The **Product datamart** case study covers the middle box. The **Insight Hub** case study covers the self-serve branch and the monitor view.
 
 Requirements for the examples: Python 3.10+ and `pip install -r requirements.txt` (only DuckDB). The TypeScript example runs on Node 22+ with `--experimental-strip-types`.
 
@@ -66,7 +66,7 @@ The work behind these case studies ran from mid-2026 to the end of 2026. The cas
 
 | Industry | What I did |
 |---|---|
-| Fintech (e-wallet) | Led product growth and analytics; built the data foundation |
+| Fintech | Led product growth and analytics; built the data foundation |
 | Ride-hailing | Led CRM and loyalty |
 | On-demand logistics | Led CRM; business development strategy, promo budgets and performance forecasts |
 | Market research | Consumer insight |

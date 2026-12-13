@@ -1,6 +1,6 @@
 # Insight Hub: a case study in building an internal analytics product
 
-Insight Hub is an internal data product I designed and built end to end while leading product growth and analytics for the P2P Payment and Social Payment products at a large e-wallet. It puts three things in one place:
+Insight Hub is an internal data product I designed and built end to end while leading product growth and analytics for P2P Payment and Social Payment products at a fintech company. It puts three things in one place:
 
 1. **User Insight Hub**: interviews, surveys and research findings, stored as structured, citable insights.
 2. **Semantic Cube Space**: drag-and-drop pivoting for product and growth teams, served from pre-computed cubes, with no estimated numbers.

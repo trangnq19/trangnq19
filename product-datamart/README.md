@@ -1,6 +1,6 @@
 # Product datamart: modeling a payments ledger for growth analytics
 
-I designed and maintain the datamart behind growth analytics for the P2P Payment and Social Payment products of a large e-wallet: about 75 tables in 7 clusters, built daily by one orchestrated pipeline from raw ledger, profile and app-event tables. It feeds dashboards, a self-serve cube tool, chat reports, CRM segments and a monthly-active-user forecast.
+I designed and maintain the datamart behind growth analytics for P2P Payment and Social Payment products at a fintech company: about 75 tables in 7 clusters, built daily by one orchestrated pipeline from raw ledger, profile and app-event tables. It feeds dashboards, a self-serve cube tool, chat reports, CRM segments and a monthly-active-user forecast.
 
 This folder explains how that model is designed and why. The [`model/`](model/) folder is a small, runnable re-creation on synthetic data, with the same layers, the same traps and the same tests. No production code or data is included.
 
