@@ -2,7 +2,14 @@
 
 **Product Growth & Analytics Lead** in fintech, on P2P Payment and Social Payment products.
 
-I work on two problems that slow down every growth decision: **metrics that do not agree with each other**, and **numbers and user research that never meet**.
+- Lead growth data and analytics end to end, with Product, Growth, Marketing and Data Engineering.
+- Built the product's data foundation: datamart, daily pipelines, a self-serve semantic layer and dashboards.
+- Diagnose funnel, retention and lifecycle; assess feature impact with causal inference and predictive modeling.
+- Fan of no-code analytics; passionate about learning AI.
+
+## Two problems I work on
+
+Two things slow down every growth decision: **metrics that do not agree with each other**, and **numbers and user research that never meet**.
 
 ![Sequence: every morning the datamart is tested and cubes are pre-computed and checked; research findings are stored after each interview; when someone asks in the app or through an AI assistant, Insight Hub returns the number and the findings that explain it, and the warehouse MCP gives detail on the same tables](assets/question-to-answer.svg)
 
