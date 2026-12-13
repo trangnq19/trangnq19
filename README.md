@@ -1,7 +1,11 @@
 # Hi, I'm Trent
 
-**Growth Analytics Lead** at a leading e-wallet in Vietnam, also wearing the Data Engineer hat.
-I own the growth analytics layer of the P2P Payment and Social Payment products: user growth, acquisition funnel, activation, retention cohorts and lifecycle segments. I also build the pipelines and data products behind that analysis.
+**Product Growth & Analytics Lead** at a leading e-wallet in Vietnam, on the P2P Payment and Social Payment products.
+
+- Lead growth data and analytics end to end, with Product, Growth, Marketing and Data Engineering.
+- Built the product's data foundation: datamart, daily pipelines, a self-serve semantic layer and dashboards.
+- Diagnose funnel, retention and lifecycle; assess feature impact with causal inference and predictive modeling.
+- Use AI agents for low-code analytics, data quality monitoring and reporting.
 
 ## Case studies in this repository
 
@@ -14,10 +18,36 @@ Both are written up from real work. All code here is rewritten from scratch on s
 
 ```mermaid
 flowchart LR
-    RAW[(Raw ledger,<br/>profiles, events)] --> DM[Product datamart<br/>core → derived → serving]
-    DM --> IZ[Insight Hub<br/>cubes · dashboard · research]
-    DM --> OT[Chat reports · CRM segments · MAU forecast]
+    subgraph IN["1 · Inputs"]
+        direction TB
+        Q1[(Quantitative<br/>ledger · profiles · app events)]
+        Q2[(Qualitative<br/>interviews · surveys)]
+    end
+    subgraph BUILD["2 · Build, once a day"]
+        DM[Product datamart<br/>core → derived → serving<br/><i>tests · SQL linter · quality gate</i>]
+    end
+    subgraph USE["3 · Use, one purpose each"]
+        direction TB
+        subgraph HUB["Insight Hub (one web app)"]
+            direction TB
+            D1[Dashboard<br/>monitor performance]
+            D2[Cube space<br/>explore with self-serve pivots]
+            D3[Research hub<br/>understand users]
+        end
+        O1[Chat reports<br/>get a daily digest]
+        O2[CRM segments<br/>act on users]
+        O3[MAU forecast<br/>plan and track KPI]
+    end
+    Q1 --> DM
+    DM --> D1
+    DM --> D2
+    Q2 --> D3
+    DM --> O1
+    DM --> O2
+    DM --> O3
 ```
+
+Read left to right. Every input goes to exactly one place, and every output serves one purpose. The **Product datamart** case study covers step 2; the **Insight Hub** case study covers the three boxes inside the app.
 
 Requirements for the examples: Python 3.10+ and `pip install -r requirements.txt` (only DuckDB). The TypeScript example runs on Node 22+ with `--experimental-strip-types`.
 
@@ -51,6 +81,16 @@ The work behind these case studies ran from mid-2026 to the end of 2026. The cas
 ## Stack
 
 `BigQuery SQL` · `Airflow` · `Python` · `TypeScript / React` · `Express` · `Postgres` · `Vercel` · `MCP`
+
+## Experience
+
+| When | Role | Where |
+|---|---|---|
+| Mar 2026 – now | Lead, Product Growth & Analytics | Leading e-wallet, Vietnam |
+| Apr 2025 – Oct 2025 | CRM & Loyalty Team Lead | BE Group |
+| Jul 2023 – Apr 2025 | CRM Team Leader | Ahamove |
+| Jun 2022 – Jul 2023 | Business Development Strategy Specialist | Ahamove |
+| Feb 2021 – Feb 2022 | Consumer Insight | NielsenIQ |
 
 ## Education
 
