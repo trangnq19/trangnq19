@@ -4,7 +4,7 @@ Two things slow down every growth decision: **metrics that do not agree with eac
 
 ![Sequence: every morning the datamart is tested and cubes are pre-computed and checked; research findings are stored after each interview; when someone asks in the app or through an AI assistant, Insight Hub returns the number and the findings that explain it, and the warehouse MCP gives detail on the same tables](../assets/question-to-answer.svg)
 
-Read top to bottom. The two red cards are the two problems; the yellow frame and the orange box are where each one is fixed. Steps 1 and 2 happen ahead of time, so step 3 is instant.
+Read top to bottom; a dot walks through the steps in order, about 15 seconds per loop. The two red cards are the two problems; the yellow frame and the orange box are where each one is fixed. Steps 1 and 2 happen ahead of time, so step 3 is instant.
 
 ## 1 · Metrics synchronization
 

@@ -15,6 +15,8 @@ The product is a shared-money account with an owner and optional members. Figure
 
 ## 1. An average that hid two opposite relationships
 
+![Line chart: owner retention rises with account size, member-only retention falls](charts/finding-1.svg)
+
 **First reading.** Across all segments, next-month retention rises with conversion, and the fit is strong. The CRM plan concluded: push everyone to be more active.
 
 **Second cut.** Refitting by role gave three different lines. For owners, activity and retention move together. For members the slope is flat and the fit is close to zero. A further cut by account size showed members going the opposite way to everyone else: owner retention rises as the account gets bigger, member retention falls.
@@ -27,6 +29,8 @@ The product is a shared-money account with an owner and optional members. Figure
 
 ## 2. Headroom that was mostly not reachable
 
+![Segmented bar: 60% never deposited, 25% deposited then stopped, 15% active](charts/finding-2.svg)
+
 **First reading.** Solo owners have the lowest retention and the most headroom, about 15 points below their own ceiling. They looked like the place to spend.
 
 **Second cut.** About three in five solo owners had never made a first deposit. Only about a quarter had deposited and then stopped. The rest were already active.
@@ -36,6 +40,8 @@ The product is a shared-money account with an owner and optional members. Figure
 **Decision.** Reminders aimed only at "deposited, then stopped", about a quarter of the audience the plan started with. Users who never started were treated as a product problem (a goal, a second person, a reason to keep money there), not a messaging one.
 
 ## 3. A marker that looked like a lever
+
+![Bars: one account 50%, two or more 70%, second account without a new deposit 6%](charts/finding-3.svg)
 
 **First reading.** Owners with two or more accounts retain far better than owners with one, roughly 70% against 50%. The obvious move is to push everyone to open a second account.
 
@@ -47,6 +53,8 @@ The product is a shared-money account with an owner and optional members. Figure
 
 ## 4. An improvement that was a change of mix
 
+![Two panels: by year 54% and 53%; by entry source 64% and 50%](charts/finding-4.svg)
+
 **First reading.** Retention of this year's cohort looked better than before.
 
 **Second cut.** Like for like, it was level with an ordinary month of the previous year, within a point. What had changed was where users came from: those who arrived from an existing shared account retained more than ten points above those who opened directly.
@@ -57,6 +65,8 @@ The product is a shared-money account with an owner and optional members. Figure
 
 ## 5. New users who were not new
 
+![Segmented bar: 30% new to the service, 34% switched channel, 36% returning](charts/finding-5.svg)
+
 **First reading.** One fast-growing channel reported a large number of new users each month.
 
 **Second cut.** Only about three in ten were new to the service. About a third were existing active users who had switched channel, and about a third were returning users. Growth in that channel was largely movement between channels.
@@ -66,6 +76,8 @@ The product is a shared-money account with an owner and optional members. Figure
 **Decision.** Report channel growth net of switching. Count acquisition only for users new to the service.
 
 ## 6. Churn that was not churn
+
+![Bars: returns on their own 54%, depends on a rhythm 40%, goal reached 5%, never understood 1%](charts/finding-6.svg)
 
 **First reading.** Retained users who skip a month are at risk, so reminder cost was spread over the whole retained base.
 
