@@ -5,7 +5,7 @@
 - Lead growth data and analytics end to end, with Product, Growth, Marketing and Data Engineering.
 - Built the product's data foundation: datamart, daily pipelines, a self-serve semantic layer and dashboards.
 - Diagnose funnel, retention and lifecycle; assess feature impact with causal inference and predictive modeling.
-- Use AI agents for low-code analytics, data quality monitoring and reporting.
+- Fan of no-code analytics; passionate about learning AI.
 
 ## Case studies in this repository
 
@@ -18,33 +18,13 @@ Both are written up from real work. All code here is rewritten from scratch on s
 
 ```mermaid
 flowchart LR
-    subgraph IN["1 · Inputs"]
-        direction TB
-        Q1[(Quantitative<br/>ledger · profiles · app events)]
-        Q2[(Qualitative<br/>interviews · surveys)]
-    end
-    subgraph BUILD["2 · Build, once a day"]
-        DM[Product datamart<br/>core → derived → serving<br/><i>tests · SQL linter · quality gate</i>]
-    end
-    subgraph USE["3 · Use, one purpose each"]
-        direction TB
-        subgraph HUB["Insight Hub (one web app)"]
-            direction TB
-            D1[Dashboard<br/>monitor performance]
-            D2[Cube space<br/>explore with self-serve pivots]
-            D3[Research hub<br/>understand users]
-        end
-        O1[Chat reports<br/>get a daily digest]
-        O2[CRM segments<br/>act on users]
-        O3[MAU forecast<br/>plan and track KPI]
-    end
-    Q1 --> DM
-    DM --> D1
-    DM --> D2
-    Q2 --> D3
-    DM --> O1
-    DM --> O2
-    DM --> O3
+    Q1[(Quantitative<br/>ledger · profiles · app events)] --> DM[Product datamart<br/>core → derived → serving<br/><i>tests · SQL linter · quality gate</i>]
+    DM --> O1[Chat reports<br/>daily digest]
+    DM --> O2[CRM segments<br/>act on users]
+    DM --> O3[MAU forecast<br/>plan and track KPI]
+    DM --> D1[Insight Hub · Dashboard<br/>monitor performance]
+    DM --> D2[Insight Hub · Cube space<br/>explore with self-serve pivots]
+    Q2[(Qualitative<br/>interviews · surveys)] ---> D3[Insight Hub · Research hub<br/>understand users]
 ```
 
 Read left to right. Every input goes to exactly one place, and every output serves one purpose. The **Product datamart** case study covers step 2; the **Insight Hub** case study covers the three boxes inside the app.
@@ -84,13 +64,12 @@ The work behind these case studies ran from mid-2026 to the end of 2026. The cas
 
 ## Experience
 
-| When | Role | Where |
-|---|---|---|
-| Mar 2026 – now | Lead, Product Growth & Analytics | Leading e-wallet, Vietnam |
-| Apr 2025 – Oct 2025 | CRM & Loyalty Team Lead | BE Group |
-| Jul 2023 – Apr 2025 | CRM Team Leader | Ahamove |
-| Jun 2022 – Jul 2023 | Business Development Strategy Specialist | Ahamove |
-| Feb 2021 – Feb 2022 | Consumer Insight | NielsenIQ |
+| Industry | What I did |
+|---|---|
+| Fintech (e-wallet) | Led product growth and analytics; built the data foundation |
+| Ride-hailing | Led CRM and loyalty |
+| On-demand logistics | Led CRM; business development strategy, promo budgets and performance forecasts |
+| Market research | Consumer insight |
 
 ## Education
 
