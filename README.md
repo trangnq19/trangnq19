@@ -1,9 +1,7 @@
-# Hi, I'm Trạng
+# Hi, I'm Trent
 
 **Growth Analytics Lead** at a leading e-wallet in Vietnam, also wearing the Data Engineer hat.
 I own the growth analytics layer of the P2P Payment and Social Payment products: user growth, acquisition funnel, activation, retention cohorts and lifecycle segments. I also build the pipelines and data products behind that analysis.
-
-> 🇻🇳 Mình lead mảng growth analytics cho nhóm sản phẩm P2P Payment và Social Payment, tự dựng pipeline và sản phẩm dữ liệu phục vụ phân tích.
 
 ## Case studies in this repository
 
