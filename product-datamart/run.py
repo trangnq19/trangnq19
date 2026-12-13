@@ -21,12 +21,12 @@ def table_name(path):
     return re.sub(r"^\d+_", "", path.stem)
 
 
-def main():
+def build(con, verbose=True):
+    """Load the synthetic raw tables and build every layer into the connection."""
     raw = MODEL / "raw"
     if not (raw / "raw_ledger.csv").exists():
         subprocess.run([sys.executable, str(raw / "make_raw.py")], check=True)
 
-    con = duckdb.connect()
     for csv in sorted(raw.glob("*.csv")):
         con.execute(f"CREATE TABLE {csv.stem} AS SELECT * FROM read_csv_auto('{csv.as_posix()}')")
 
@@ -35,7 +35,13 @@ def main():
             name = table_name(f)
             con.execute(f"CREATE OR REPLACE TABLE {name} AS {f.read_text()}")
             n = con.execute(f"SELECT COUNT(*) FROM {name}").fetchone()[0]
-            print(f"  built {layer}/{name:<16} {n:>7,} rows")
+            if verbose:
+                print(f"  built {layer}/{name:<16} {n:>7,} rows")
+
+
+def main():
+    con = duckdb.connect()
+    build(con)
 
     failed = 0
     print()

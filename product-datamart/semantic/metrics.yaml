@@ -1,0 +1,40 @@
+# The metric contract. One entry per metric, and the only place its logic is written.
+# Dashboards, the cube, CRM segments and assistant tools all compile from here.
+
+_active: &active [is_user_action, counts_for_activity, person_id IS NOT NULL]
+
+active_users:
+  label: Monthly active users
+  definition: People with at least one counted user action in the month
+  table: txn_fact
+  expr: COUNT(DISTINCT person_id)
+  filters: *active
+  additive: false          # cannot be summed across groups or months
+  unit: people
+
+active_accounts:
+  label: Active accounts
+  definition: Accounts with at least one counted user action in the month
+  table: txn_fact
+  expr: COUNT(DISTINCT account_id)
+  filters: *active
+  additive: false
+  unit: accounts
+
+deposit_amount:
+  label: Deposit amount
+  definition: Settled money deposited by identified people
+  table: txn_fact
+  expr: SUM(amount)
+  filters: [counts_for_money, "txn_type LIKE 'deposit%'", person_id IS NOT NULL]
+  additive: true
+  unit: currency
+
+new_users:
+  label: New users
+  definition: People whose first active month is this month
+  table: lifecycle
+  expr: COUNT(*)
+  filters: ["lifecycle = 'new'"]
+  additive: true
+  unit: people

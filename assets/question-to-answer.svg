@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1132" width="1080" height="1132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cf222e"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fb8f44"/></marker></defs>
+<rect width="1080" height="1132" fill="#ffffff"/>
+<text x="20" y="30" font-size="19" font-weight="700" fill="#1f2328" text-anchor="start" >From a question to a trusted answer</text>
+<rect x="4" y="58" width="152" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="80" y="77" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >Business team</text>
+<text x="80" y="93" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >asks the question</text>
+<rect x="174" y="58" width="152" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="250" y="77" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >AI assistant</text>
+<text x="250" y="93" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >works through MCP</text>
+<text x="250" y="109" font-size="10.5" font-weight="600" fill="#0969da" text-anchor="middle" >any MCP client</text>
+<rect x="349" y="58" width="152" height="60" rx="8" fill="#0969da" stroke="#0969da" stroke-width="1.3"/>
+<text x="425" y="77" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle" >Insight Hub</text>
+<text x="425" y="93" font-size="11" font-weight="400" fill="#ffffff" text-anchor="middle" >app + MCP server</text>
+<text x="425" y="109" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle" >React · Express · MCP</text>
+<rect x="524" y="58" width="152" height="60" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.3"/>
+<text x="600" y="77" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >Semantic cube</text>
+<text x="600" y="93" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >WHAT · numbers</text>
+<text x="600" y="109" font-size="10.5" font-weight="600" fill="#0969da" text-anchor="middle" >GROUPING SETS → JSON</text>
+<rect x="704" y="58" width="152" height="60" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.3"/>
+<text x="780" y="77" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >Insight dictionary</text>
+<text x="780" y="93" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >WHY · research</text>
+<text x="780" y="109" font-size="10.5" font-weight="600" fill="#0969da" text-anchor="middle" >Postgres · speech-to-text</text>
+<rect x="909" y="58" width="152" height="60" rx="8" fill="#fff8c5" stroke="#d4a72c" stroke-width="1.3"/>
+<text x="985" y="77" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >Product datamart</text>
+<text x="985" y="93" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >tested, layered tables</text>
+<text x="985" y="109" font-size="10.5" font-weight="600" fill="#0969da" text-anchor="middle" >BigQuery · Airflow · YAML</text>
+<rect x="520" y="146" width="540" height="258" rx="10" fill="#fffdf0" stroke="#d4a72c" stroke-width="1.4"/>
+<rect x="534" y="135" width="322" height="22" rx="11" fill="#d4a72c"/>
+<text x="695.2" y="150.5" font-size="12" font-weight="700" fill="#3d2f00" text-anchor="middle" >1 · EVERY MORNING: METRICS SYNCHRONIZATION</text>
+<rect x="20" y="436" width="840" height="112" rx="10" fill="#f6fff8" stroke="#4ac26b" stroke-width="1.4"/>
+<rect x="34" y="425" width="265" height="22" rx="11" fill="#4ac26b"/>
+<text x="166.4" y="440.5" font-size="12" font-weight="700" fill="#0b3d1a" text-anchor="middle" >2 · AFTER EACH INTERVIEW OR SURVEY</text>
+<rect x="20" y="580" width="1040" height="440" rx="10" fill="#f6fbff" stroke="#54aeff" stroke-width="1.4"/>
+<rect x="34" y="569" width="171" height="22" rx="11" fill="#54aeff"/>
+<text x="119.60000000000001" y="584.5" font-size="12" font-weight="700" fill="#0a3069" text-anchor="middle" >3 · WHEN SOMEONE ASKS</text>
+<rect x="508" y="692" width="364" height="150" rx="10" fill="#fff1e5" stroke="#fb8f44" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="690.0" y="712" font-size="12" font-weight="700" fill="#953800" text-anchor="middle" >INSIGHT CENTRALIZATION: number + reason, same topic</text>
+<path d="M80 118V1046" stroke="#afb8c1" stroke-width="1.2"/>
+<path d="M250 118V1046" stroke="#afb8c1" stroke-width="1.2"/>
+<path d="M425 118V1046" stroke="#afb8c1" stroke-width="1.2"/>
+<path d="M600 118V1046" stroke="#afb8c1" stroke-width="1.2"/>
+<path d="M780 118V1046" stroke="#afb8c1" stroke-width="1.2"/>
+<path d="M985 118V1046" stroke="#afb8c1" stroke-width="1.2"/>
+<rect x="530" y="164" width="250" height="40" rx="6" fill="#ffffff" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="655.0" y="181" font-size="12" font-weight="700" fill="#1f2328" text-anchor="middle" >Raw sources</text>
+<text x="655.0" y="196" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >payment ledger · user profiles · app events</text>
+<path d="M780 184H985" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="844" y="164" width="76" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="882.5" y="177" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >daily load</text>
+<path d="M985 222h26v16h-20" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="591" y="217" width="386" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="973" y="230" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="end" >metric contract in YAML: what counts, status, unit, window</text>
+<path d="M985 262h26v16h-20" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="597" y="257" width="380" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="973" y="270" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="end" >compiled to SQL, built once, golden checks before release</text>
+<path d="M985 306H600" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="632" y="286" width="322" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="792.5" y="299" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >pre-compute every combination; apps only look up</text>
+<path d="M600 352H425" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="323" y="332" width="380" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="512.5" y="345" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="middle" >quality gate → pass: release today · fail: keep yesterday</text>
+<rect x="30" y="458" width="280" height="40" rx="6" fill="#ffffff" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="170.0" y="475" font-size="12" font-weight="700" fill="#1f2328" text-anchor="middle" >Research team</text>
+<text x="170.0" y="490" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >interview recordings · survey answers</text>
+<path d="M310 478H425" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="342" y="458" width="51" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="367.5" y="471" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >upload</text>
+<path d="M425 520H780" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="438" y="500" width="328" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="602.5" y="513" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >transcribe → finding with quote, source, reviewer</text>
+<path d="M80 620H250" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="72" y="600" width="186" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="165.0" y="613" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="middle" >“Why did this number move?”</text>
+<path d="M250 656H425" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="283" y="636" width="109" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="337.5" y="649" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >Insight Hub MCP</text>
+<path d="M80 682H425" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="111" y="662" width="109" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="165.0" y="675" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >or open the app</text>
+<path d="M425 750H600" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="448" y="730" width="128" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="512.5" y="743" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >look up the number</text>
+<path d="M600 784H425" stroke="#57606a" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="419" y="764" width="186" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="512.5" y="777" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >exact value, or “no number”</text>
+<path d="M606 818H780" stroke="#fb8f44" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<rect x="584" y="798" width="218" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="693.0" y="811" font-size="12.5" font-weight="600" fill="#953800" text-anchor="middle" >match on metric + dimension keys</text>
+<path d="M780 868H425" stroke="#57606a" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="413" y="848" width="380" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="602.5" y="861" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >findings that explain it, each with its supporting number</text>
+<path d="M425 904H250" stroke="#57606a" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="251" y="884" width="173" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="337.5" y="897" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >checked number + findings</text>
+<path d="M250 942H985" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="428" y="922" width="380" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="617.5" y="935" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >company warehouse MCP: detail from the same tested tables</text>
+<path d="M250 980H80" stroke="#57606a" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="98" y="960" width="135" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="165.0" y="973" font-size="12.5" font-weight="600" fill="#1f2328" text-anchor="middle" >what happened + why</text>
+<rect x="20" y="144" width="388" height="178" rx="10" fill="#ffffff" stroke="#cf222e" stroke-width="1.6"/>
+<rect x="32" y="133" width="251" height="22" rx="11" fill="#cf222e"/>
+<text x="157.5" y="148.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" >PROBLEM 1 · METRICS DID NOT AGREE</text>
+<text x="34" y="174" font-size="10.5" font-weight="700" fill="#cf222e" text-anchor="start" >BEFORE</text>
+<text x="34" y="191" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start" >active users +1% in one report, new users ×2 to ×3 in</text>
+<text x="34" y="208" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start" >another, 1 in 3 self-serve fields estimated</text>
+<text x="34" y="228" font-size="10.5" font-weight="700" fill="#953800" text-anchor="start" >ROOT CAUSE</text>
+<text x="34" y="245" font-size="12.5" font-weight="600" fill="#953800" text-anchor="start" >metric logic was copied into every report and query;</text>
+<text x="34" y="262" font-size="12.5" font-weight="600" fill="#953800" text-anchor="start" >no written definition, no owner, nothing stopped drift</text>
+<text x="34" y="282" font-size="10.5" font-weight="700" fill="#1a7f37" text-anchor="start" >NOW</text>
+<text x="34" y="299" font-size="12.5" font-weight="600" fill="#1a7f37" text-anchor="start" >defined once as a written contract, built once,</text>
+<text x="34" y="316" font-size="12.5" font-weight="600" fill="#1a7f37" text-anchor="start" >consumers can read it but cannot recompute it</text>
+<path d="M408 206H516" stroke="#cf222e" stroke-width="1.6" fill="none" marker-end="url(#c)"/>
+<rect x="424" y="186" width="76" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="462" y="199" font-size="12.5" font-weight="600" fill="#cf222e" text-anchor="middle" >fixed here</text>
+<rect x="556" y="366" width="496" height="26" rx="13" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.2"/>
+<text x="804" y="383.5" font-size="11.5" font-weight="600" fill="#0b3d1a" text-anchor="middle" >also read by monitor view, CRM segmentation, forecast · linter blocks re-computation</text>
+<rect x="884" y="692" width="168" height="150" rx="10" fill="#ffffff" stroke="#cf222e" stroke-width="1.6"/>
+<rect x="896" y="681" width="83" height="22" rx="11" fill="#cf222e"/>
+<text x="937.5" y="696.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" >PROBLEM 2</text>
+<text x="898" y="722" font-size="10.5" font-weight="700" fill="#cf222e" text-anchor="start" >BEFORE</text>
+<text x="898" y="739" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start" >numbers and research</text>
+<text x="898" y="756" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start" >lived apart, no link</text>
+<text x="898" y="776" font-size="10.5" font-weight="700" fill="#1a7f37" text-anchor="start" >NOW</text>
+<text x="898" y="793" font-size="12.5" font-weight="600" fill="#1a7f37" text-anchor="start" >what + why,</text>
+<text x="898" y="810" font-size="12.5" font-weight="600" fill="#1a7f37" text-anchor="start" >in one answer</text>
+<rect x="4" y="1046" width="152" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="80" y="1065" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >Business team</text>
+<text x="80" y="1081" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >asks the question</text>
+<rect x="174" y="1046" width="152" height="60" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+<text x="250" y="1065" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >AI assistant</text>
+<text x="250" y="1081" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >works through MCP</text>
+<text x="250" y="1097" font-size="10.5" font-weight="600" fill="#0969da" text-anchor="middle" >any MCP client</text>
+<rect x="349" y="1046" width="152" height="60" rx="8" fill="#0969da" stroke="#0969da" stroke-width="1.3"/>
+<text x="425" y="1065" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle" >Insight Hub</text>
+<text x="425" y="1081" font-size="11" font-weight="400" fill="#ffffff" text-anchor="middle" >app + MCP server</text>
+<text x="425" y="1097" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle" >React · Express · MCP</text>
+<rect x="524" y="1046" width="152" height="60" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.3"/>
+<text x="600" y="1065" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >Semantic cube</text>
+<text x="600" y="1081" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >WHAT · numbers</text>
+<text x="600" y="1097" font-size="10.5" font-weight="600" fill="#0969da" text-anchor="middle" >GROUPING SETS → JSON</text>
+<rect x="704" y="1046" width="152" height="60" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.3"/>
+<text x="780" y="1065" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >Insight dictionary</text>
+<text x="780" y="1081" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >WHY · research</text>
+<text x="780" y="1097" font-size="10.5" font-weight="600" fill="#0969da" text-anchor="middle" >Postgres · speech-to-text</text>
+<rect x="909" y="1046" width="152" height="60" rx="8" fill="#fff8c5" stroke="#d4a72c" stroke-width="1.3"/>
+<text x="985" y="1065" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle" >Product datamart</text>
+<text x="985" y="1081" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle" >tested, layered tables</text>
+<text x="985" y="1097" font-size="10.5" font-weight="600" fill="#0969da" text-anchor="middle" >BigQuery · Airflow · YAML</text>
+</svg>

@@ -1,0 +1,11 @@
+# A dimension is declared once, with the column that carries it in each table.
+# A metric can only be cut by a dimension its table supports.
+txn_type:
+  label: Transaction type
+  columns: {txn_fact: txn_type}
+rail:
+  label: Payment rail
+  columns: {txn_fact: "CASE WHEN txn_type = 'deposit_bank' THEN 'bank' ELSE 'wallet' END"}
+lifecycle:
+  label: Lifecycle label
+  columns: {lifecycle: lifecycle}

@@ -22,6 +22,21 @@ This folder is a write-up of the architecture and the core mechanisms. It contai
 
 The key decision: **viewers never query the warehouse.** All numbers are computed once each morning, checked, and shipped with the app as static data. A filter click is a lookup, not a query.
 
+## Linking numbers and research
+
+Numbers say what happened; research says why. Most teams keep them in different tools, so a drop in a metric and the interview that explains it never meet.
+
+Insight Hub keeps both behind one question:
+
+| Side | Stored as | Answers |
+|---|---|---|
+| Quantitative | Semantic cube: exact pre-computed numbers | What happened, where, for whom |
+| Qualitative | Insight dictionary: findings with quote, source, confidence, reviewer | Why it happened |
+| The link | Each finding carries the number that supports it; both are searched by the same topic | A number never arrives without its reason, and a finding never without its evidence |
+| Delivery | The app, and an MCP server for AI assistants; the company's data warehouse MCP covers detail on the same datamart tables | Business users get the answer where they already work, without waiting for an analyst |
+
+![Sequence from a question to a trusted answer](../assets/question-to-answer.svg)
+
 ## What changed
 
 | Area | Before | After |

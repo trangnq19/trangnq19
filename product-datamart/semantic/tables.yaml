@@ -1,0 +1,9 @@
+# Tables a metric may read. Anything not listed here cannot be queried through the layer.
+txn_fact:
+  grain: one row per movement of money
+  partition: txn_date                      # every query must filter on this
+  period: "DATE_TRUNC('month', txn_date)"
+lifecycle:
+  grain: one row per person x month, labeled new / retained / resurrected / churned
+  partition: month
+  period: month
