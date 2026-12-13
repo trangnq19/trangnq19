@@ -1,9 +1,9 @@
 # Hi, I'm Trạng
 
-**Growth Analytics Lead at MoMo** (Vietnam's leading e-wallet), also wearing the Data Engineer hat.
-I own the growth analytics layer of MoMo's group-money products: user growth, acquisition funnel, activation, retention cohorts and lifecycle segments. I also build the pipelines and data products behind that analysis.
+**Growth Analytics Lead** at a leading e-wallet in Vietnam, also wearing the Data Engineer hat.
+I own the growth analytics layer of the P2P Payment and Social Payment products: user growth, acquisition funnel, activation, retention cohorts and lifecycle segments. I also build the pipelines and data products behind that analysis.
 
-> 🇻🇳 Mình lead mảng growth analytics cho nhóm sản phẩm chuyển tiền nhóm của MoMo, tự dựng pipeline và sản phẩm dữ liệu phục vụ phân tích.
+> 🇻🇳 Mình lead mảng growth analytics cho nhóm sản phẩm P2P Payment và Social Payment, tự dựng pipeline và sản phẩm dữ liệu phục vụ phân tích.
 
 ## What I build
 
@@ -27,4 +27,4 @@ I own the growth analytics layer of MoMo's group-money products: user growth, ac
 
 ## Education
 
-**Master of Business Analytics**, Monash University (Australia), in progress.
+**Master of Business Analytics**, Monash University (Australia).
