@@ -88,8 +88,8 @@
 <rect x="419" y="764" width="186" height="17" fill="#ffffff" opacity=".94" rx="3"/>
 <text x="512.5" y="777" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >exact value, or “no number”</text>
 <path id="st12" d="M606 818H780" stroke="#fb8f44" stroke-width="2" fill="none" marker-end="url(#b)"><animate attributeName="stroke-width" dur="15.2s" repeatCount="indefinite" values="2;2;2.6;2.6;2;2" keyTimes="0;0.6316;0.6346;0.6842;0.6872;1"/></path>
-<rect x="584" y="798" width="218" height="17" fill="#ffffff" opacity=".94" rx="3"/>
-<text x="693.0" y="811" font-size="12.5" font-weight="600" fill="#953800" text-anchor="middle" >match on metric + dimension keys</text>
+<rect x="610" y="798" width="167" height="17" fill="#ffffff" opacity=".94" rx="3"/>
+<text x="693.0" y="811" font-size="12.5" font-weight="600" fill="#953800" text-anchor="middle" >same theme, same segment</text>
 <path id="st13" d="M780 868H425" stroke="#57606a" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"><animate attributeName="stroke-width" dur="15.2s" repeatCount="indefinite" values="1.6;1.6;2.6;2.6;1.6;1.6" keyTimes="0;0.6842;0.6872;0.7368;0.7398;1"/></path>
 <rect x="413" y="848" width="380" height="17" fill="#ffffff" opacity=".94" rx="3"/>
 <text x="602.5" y="861" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="middle" >findings that explain it, each with its supporting number</text>

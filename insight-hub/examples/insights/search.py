@@ -1,11 +1,11 @@
-"""Find the insights that explain a number.
+"""Find the findings that go with a number.
 
-Two ways to match, strongest first:
-  1. keys   the insight is tagged with the same metric and dimension values as the number
-  2. words  token-scored text search, for questions that do not map to a metric
+A finding meets a number through shared vocabulary: the same theme and the same
+segment name the datamart uses. Text search covers questions that do not map to
+a segment.
 
-Only reviewed insights are returned. A weak match is flagged, so a person or an
-assistant does not present a loose association as an explanation.
+Only reviewed findings are returned, each with its evidence and source. A weak
+match is flagged, so a loose association is never presented as an explanation.
 """
 import json
 import re
@@ -37,28 +37,25 @@ def word_score(insight, toks, phrase):
     return score
 
 
-def key_score(insight, metric, dims):
-    if not metric or insight.get("metric") != metric:
+def vocab_score(insight, theme, segment):
+    """Same segment is the strong link; same theme narrows it."""
+    if not segment or insight["segment"] != segment:
         return 0
-    asked = dims or {}
-    for d, v in insight["dims"].items():
-        if asked.get(d) != v:
-            return 0                                # about another slice of this metric: not this number
-    return 2 + 2 * len(insight["dims"])             # the more specific the shared slice, the stronger
+    return 3 + (2 if theme and insight["theme"] == theme else 0)
 
 
-def find(question="", metric=None, dims=None, limit=3):
+def find(question="", theme=None, segment=None, limit=4):
     toks, phrase = tokens(question), fold(question).strip()
     scored = []
     for ins in INSIGHTS:
         if not ins.get("validated_by"):
             continue                                # unreviewed findings never reach an answer
-        k, w = key_score(ins, metric, dims), word_score(ins, toks, phrase)
-        if any(d in ins["dims"] and ins["dims"][d] != v for d, v in (dims or {}).items()):
-            continue                                # explicitly about a different slice
-        if k or w >= 2:
-            scored.append((k, w, ins))
+        if segment and ins["segment"] not in (segment, "all"):
+            continue                                # about a different segment
+        v, w = vocab_score(ins, theme, segment), word_score(ins, toks, phrase)
+        if v or w >= 2:
+            scored.append((v, w, ins))
     scored.sort(key=lambda x: (-x[0], -x[1]))
     top = scored[:limit]
     weak = not top or (top[0][0] == 0 and top[0][1] < max(2, (len(toks) + 1) // 2))
-    return [{"match": "keys" if k else "words", **ins} for k, w, ins in top], weak
+    return [{"match": "segment" if v else "words", **ins} for v, w, ins in top], weak

@@ -1,10 +1,9 @@
-"""One question, both answers: the number from the metric layer, the reason from the insight store.
+"""One question, both kinds of evidence.
 
     python insight-hub/examples/insights/answer.py
 
-This is what the app and the assistant tools do behind one question. The number
-comes from the same compiled definition every other surface uses; the insights
-are matched on the same metric and dimension keys.
+The number comes from the metric layer. The findings come from the insight
+store. They meet on the segment name, which both sides take from the datamart.
 """
 import sys
 from pathlib import Path
@@ -16,36 +15,49 @@ sys.path.insert(0, str(ROOT / "product-datamart"))
 sys.path.insert(0, str(ROOT / "product-datamart" / "semantic"))
 sys.path.insert(0, str(Path(__file__).parent))
 from run import build                                   # noqa: E402
-from semantic import METRICS, get_metric                # noqa: E402
-from search import find                                 # noqa: E402
+from semantic import DIMS, METRICS, get_metric          # noqa: E402
+from search import INSIGHTS, find                       # noqa: E402
+from router import route                                # noqa: E402
+
+LABEL = {"analysis": "numbers", "survey": "survey", "interview": "interview"}
 
 
-def answer(con, question, metric=None, by=None, value=None, start="2025-05-01", end="2025-06-30"):
-    print(f"Q: {question}")
-    dims = {by: value} if by else {}
-    if metric:
+def check_vocabulary():
+    """Every segment used by an insight must be a dimension the datamart knows."""
+    unknown = sorted({i["segment"] for i in INSIGHTS
+                      if i["segment"] != "all" and i["segment"].split("=")[0] not in DIMS})
+    if unknown:
+        raise SystemExit(f"insights use segments the datamart does not have: {unknown}")
+
+
+def answer(con, question, metric=None, theme=None, segment=None, start="2025-05-01", end="2025-06-30"):
+    kind = route(question)
+    print(f"Q: {question}\n   ROUTE {kind}")
+    if metric and kind in ("number", "trend", "why"):
+        by, value = segment.split("=") if segment else (None, None)
         rows = get_metric(con, metric, start, end, by=[by] if by else [])
         rows = [r for r in rows if not by or r[by] == value]
         series = ", ".join(f"{str(r['month'])[:7]}: {r[metric]:,}" for r in rows)
-        scope = f" ({by} = {value})" if by else ""
-        print(f"   WHAT  {METRICS[metric]['label']}{scope}  {series}")
-    hits, weak = find(question, metric, dims)
-    for h in hits:
-        print(f"   WHY   [{h['match']}] {h['statement']}")
-        if h.get("quote"):
-            print(f"         “{h['quote']}”")
-        print(f"         source: {h['source_ref']} · confidence: {h['confidence']} · evidence: {h['evidence']}")
-    if weak:
-        print("   NOTE  no strong match in the insight store; treat any finding above as a lead, not an explanation")
+        print(f"   WHAT  {METRICS[metric]['label']}{f' ({segment})' if segment else ''}  {series}")
+    if kind in ("why", "concluded"):
+        hits, weak = find(question, theme, segment)
+        for h in hits:
+            print(f"   WHY   [{LABEL[h['source_type']]}] {h['statement']}")
+            if h.get("quote"):
+                print(f"         “{h['quote']}”")
+            print(f"         evidence: {h['evidence']} · source: {h['source_ref']} · confidence: {h['confidence']}")
+        if weak:
+            print("   NOTE  nothing in the store matches well; say so instead of guessing")
     print()
 
 
 def main():
+    check_vocabulary()
     con = duckdb.connect()
     build(con, verbose=False)
-    answer(con, "Why are bank top-up users less active?", metric="active_users", by="rail", value="bank")
-    answer(con, "Why do new users not come back?", metric="new_users")
-    answer(con, "What do people say about recurring bills?")
+    answer(con, "Why are bank top-up users less active?", metric="active_users", theme="retention", segment="rail=bank")
+    answer(con, "How many new users were there?", metric="new_users")
+    answer(con, "What do we know about recurring bills?")
     answer(con, "Why did refunds increase?")
 
 

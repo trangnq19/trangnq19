@@ -24,16 +24,11 @@ The key decision: **viewers never query the warehouse.** All numbers are compute
 
 ## Linking numbers and research
 
-Numbers say what happened; research says why. Most teams keep them in different tools, so a drop in a metric and the interview that explains it never meet.
+Numbers say what happened and research says why, but most teams keep them in different tools, so a drop in a metric and the interview that explains it never meet.
 
-Insight Hub keeps both behind one question:
+Insight Hub joins them in a plain way. Findings from analysis and findings from research are stored as the same kind of record, each with its evidence, source, confidence and reviewer. Research is cut by the same segments as the datamart, so a finding and a number about the same group end up next to each other. And a few written rules send each question to the right place: a figure to the metric layer, a "why" to research, "what do we know" to the reviewed insights. Interviews stay the source; insights are the distilled version.
 
-| Side | Stored as | Answers |
-|---|---|---|
-| Quantitative | Semantic cube: exact pre-computed numbers | What happened, where, for whom |
-| Qualitative | Insight dictionary: findings with quote, source, confidence, reviewer | Why it happened |
-| The link | Each finding carries the number that supports it; both are searched by the same topic | A number never arrives without its reason, and a finding never without its evidence |
-| Delivery | The app, and an MCP server for AI assistants; the company's data warehouse MCP covers detail on the same datamart tables | Business users get the answer where they already work, without waiting for an analyst |
+People reach it through the web app or through an AI assistant over MCP. The company's data warehouse MCP covers live and company-wide numbers, and Insight Hub covers the why. There is a small runnable version in [`examples/insights/`](examples/insights/).
 
 ![Sequence from a question to a trusted answer](../assets/question-to-answer.svg)
 
