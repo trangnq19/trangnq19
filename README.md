@@ -12,6 +12,13 @@ Product growth and analytics lead in fintech, responsible for Social Payment pro
 
 How these work, the root causes behind each problem and the tech used: **[case study](case-study/)**.
 
+## Impact
+
+- **One number per question.** 77 metrics, each with a single tested definition. Estimated self-serve fields went from about a third to none.
+- **Faster and hands-off.** The heaviest daily step went from over 30 minutes to under 5. Reporting refreshes with zero manual steps, and a failed check never reaches viewers.
+- **Research that can be reused.** 140 reviewed insights in one searchable store, each with its source.
+- **Analysis that changed decisions.** Six cases where the first reading was wrong and the second cut changed what was done, for example a reminder audience cut to the quarter that can respond: **[analysis case studies](analysis/)**.
+
 ## Stack
 
 `BigQuery SQL` · `Airflow` · `Python` · `TypeScript / React` · `Express` · `Postgres` · `Vercel` · `MCP`
