@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 710" width="1320" height="710" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>CDP architecture: before (SQL to tags), after (CDP datamart and Insider), and how the datamart is built</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
+  </defs>
+  <rect width="1320" height="710" fill="#ffffff"/>
+
+  <!-- section headers -->
+  <g font-size="12" fill="#57606a" font-weight="600" letter-spacing=".06em">
+    <text x="20" y="28">BEFORE · EVERY SEGMENT IS A HAND-BUILT TAG</text>
+    <text x="20" y="252">AFTER · CDP DATAMART + INSIDER</text>
+    <text x="20" y="574">HOW THE CDP DATAMART IS BUILT</text>
+  </g>
+  <g stroke="#d0d7de" stroke-width="1">
+    <line x1="20" y1="222" x2="1300" y2="222"/>
+    <line x1="20" y1="544" x2="1300" y2="544"/>
+  </g>
+
+  <!-- ================= BEFORE ================= -->
+  <g stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M170 90H196"/>
+    <path d="M340 90H366"/>
+    <path d="M530 90H556"/>
+    <path d="M730 90H756"/>
+    <path d="M920 90H940V68H956"/>
+    <path d="M920 90H940V138H956"/>
+    <path d="M1130 68H1160V184H95V124"/>
+    <path d="M1130 138H1160"/>
+  </g>
+  <g stroke="#d0d7de" stroke-width="1.2">
+    <rect x="20" y="60" width="150" height="60" rx="8" fill="#f6f8fa"/>
+    <rect x="200" y="60" width="140" height="60" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="370" y="60" width="160" height="60" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="560" y="60" width="170" height="60" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="760" y="60" width="160" height="60" rx="8" fill="#ffebe9" stroke="#cf222e"/>
+    <rect x="960" y="40" width="170" height="56" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="960" y="110" width="170" height="56" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+  </g>
+  <g text-anchor="middle" fill="#1f2328">
+    <text x="95" y="86" font-size="15" font-weight="600">App</text>
+    <text x="95" y="105" font-size="12.5" fill="#57606a">attributes · events</text>
+    <text x="270" y="86" font-size="15" font-weight="600">Backend</text>
+    <text x="270" y="105" font-size="12.5" fill="#57606a">logs raw data</text>
+    <text x="450" y="86" font-size="15" font-weight="600">Data warehouse</text>
+    <text x="450" y="105" font-size="12.5" fill="#57606a">raw attributes</text>
+    <text x="645" y="86" font-size="15" font-weight="600">Segment</text>
+    <text x="645" y="105" font-size="12.5" fill="#57606a">BA writes SQL each time</text>
+    <text x="840" y="86" font-size="15" font-weight="600">Tag</text>
+    <text x="840" y="105" font-size="12.5" fill="#57606a">static list of user_ids</text>
+    <text x="1045" y="64" font-size="14.5" font-weight="600">Engagement platform</text>
+    <text x="1045" y="82" font-size="12.5" fill="#57606a">noti · popup by tag</text>
+    <text x="1045" y="134" font-size="14.5" font-weight="600">Admin portal</text>
+    <text x="1045" y="152" font-size="12.5" fill="#57606a">voucher by tag</text>
+  </g>
+  <text x="628" y="204" text-anchor="middle" font-size="12" fill="#57606a">treatment reaches users · each new campaign needs a new SQL query and a new tag</text>
+
+  <!-- ================= AFTER ================= -->
+  <g font-size="11" fill="#57606a" font-weight="600" letter-spacing=".06em">
+    <text x="20" y="276">INPUTS</text><text x="230" y="276">BUILD ONCE A DAY</text><text x="700" y="276">ENGAGEMENT LAYER</text><text x="910" y="276">USE</text>
+  </g>
+  <g stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M170 320H785V372" stroke-dasharray="4 3"/>
+    <path d="M170 420H226"/>
+    <path d="M390 420H416"/>
+    <path d="M600 420H696"/>
+    <path d="M785 470V510H310V454" stroke-dasharray="4 3"/>
+    <path d="M870 420H890V318H906"/>
+    <path d="M870 420H890V384H906"/>
+    <path d="M870 420H890V478H906"/>
+    <path d="M1090 318H1110V350H1126"/>
+    <path d="M1090 384H1110V350"/>
+    <path d="M1215 390V436"/>
+    <path d="M1090 478H1126"/>
+  </g>
+  <g stroke="#d0d7de" stroke-width="1.2">
+    <rect x="20" y="290" width="150" height="60" rx="8" fill="#f6f8fa"/>
+    <rect x="20" y="390" width="150" height="60" rx="8" fill="#f6f8fa"/>
+    <rect x="230" y="390" width="160" height="60" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="420" y="380" width="180" height="80" rx="8" fill="#0969da" stroke="#0969da"/>
+    <rect x="700" y="376" width="170" height="94" rx="8" fill="#fff8c5" stroke="#d4a72c"/>
+    <rect x="910" y="290" width="180" height="56" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="910" y="356" width="180" height="56" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="910" y="450" width="180" height="56" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="1130" y="310" width="170" height="80" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="1130" y="440" width="170" height="70" rx="8" fill="#f6f8fa"/>
+  </g>
+  <g text-anchor="middle" fill="#1f2328">
+    <text x="95" y="316" font-size="15" font-weight="600">App</text>
+    <text x="95" y="335" font-size="12.5" fill="#57606a">Insider SDK on device</text>
+    <text x="95" y="416" font-size="15" font-weight="600">Backend + tools</text>
+    <text x="95" y="435" font-size="12.5" fill="#57606a">AppsFlyer · CS tools</text>
+    <text x="310" y="416" font-size="15" font-weight="600">Data warehouse</text>
+    <text x="310" y="435" font-size="12.5" fill="#57606a">raw attributes</text>
+    <text x="510" y="414" font-size="16" font-weight="700" fill="#ffffff">CDP datamart</text>
+    <text x="510" y="435" font-size="12" fill="#ffffff">transformed attributes</text>
+    <text x="785" y="412" font-size="16" font-weight="700">Insider</text>
+    <text x="785" y="432" font-size="12.5" fill="#57606a">UI for the CDP</text>
+    <text x="785" y="449" font-size="12.5" fill="#57606a">segments · journeys</text>
+    <text x="1000" y="314" font-size="14.5" font-weight="600">Dynamic segment</text>
+    <text x="1000" y="332" font-size="12.5" fill="#57606a">rules, refreshed daily</text>
+    <text x="1000" y="380" font-size="14.5" font-weight="600">Static segment</text>
+    <text x="1000" y="398" font-size="12.5" fill="#57606a">uploaded user list</text>
+    <text x="1000" y="474" font-size="14.5" font-weight="600">Admin portal</text>
+    <text x="1000" y="492" font-size="12.5" fill="#57606a">picks a segment, no tag</text>
+    <text x="1215" y="344" font-size="15" font-weight="600">Lifecycle architects</text>
+    <text x="1215" y="363" font-size="12.5" fill="#57606a">15 automated journeys</text>
+    <text x="1215" y="470" font-size="15" font-weight="600">Users</text>
+    <text x="1215" y="489" font-size="12.5" fill="#57606a">noti · popup · voucher</text>
+  </g>
+  <g font-size="11.5" fill="#57606a" text-anchor="middle">
+    <text x="478" y="312">SDK tracks every app user from install (MTAU)</text>
+    <text x="648" y="412">upsert API</text>
+    <text x="648" y="436">(MFPU)</text>
+    <text x="548" y="528">reverse pipeline · reporting and QC</text>
+  </g>
+
+  <!-- ================= HOW IT IS BUILT ================= -->
+  <g stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M210 640H228"/>
+    <path d="M432 640H450"/>
+    <path d="M654 640H672"/>
+    <path d="M876 640H894"/>
+    <path d="M1098 640H1116"/>
+  </g>
+  <g stroke="#d0d7de" stroke-width="1.2">
+    <rect x="10" y="600" width="200" height="80" rx="8" fill="#f6f8fa"/>
+    <rect x="232" y="600" width="200" height="80" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="454" y="600" width="200" height="80" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="676" y="600" width="200" height="80" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+    <rect x="898" y="600" width="200" height="80" rx="8" fill="#0969da" stroke="#0969da"/>
+    <rect x="1120" y="600" width="190" height="80" rx="8" fill="#fff8c5" stroke="#d4a72c"/>
+  </g>
+  <g text-anchor="middle" fill="#1f2328">
+    <text x="110" y="627" font-size="15" font-weight="600">Sources</text>
+    <text x="110" y="646" font-size="12.5" fill="#57606a">backend · AppsFlyer · Insider</text>
+    <text x="110" y="663" font-size="12.5" fill="#57606a">Freshchat · Zendesk · Caresoft</text>
+    <text x="332" y="627" font-size="15" font-weight="600">Data warehouse</text>
+    <text x="332" y="646" font-size="12.5" fill="#57606a">all user data in one place</text>
+    <text x="554" y="627" font-size="15" font-weight="600">Group</text>
+    <text x="554" y="646" font-size="12.5" fill="#57606a">basic · system · transaction</text>
+    <text x="554" y="663" font-size="12.5" fill="#57606a">experience · feedback</text>
+    <text x="776" y="627" font-size="15" font-weight="600">Model</text>
+    <text x="776" y="646" font-size="12.5" fill="#57606a">GSV → GSV last 30 days</text>
+    <text x="776" y="663" font-size="12.5" fill="#57606a">tables joined into a mart</text>
+    <text x="998" y="630" font-size="16" font-weight="700" fill="#ffffff">CDP datamart</text>
+    <text x="998" y="651" font-size="12" fill="#ffffff">one profile per user</text>
+    <text x="1215" y="630" font-size="15" font-weight="600">Architects</text>
+    <text x="1215" y="649" font-size="12.5" fill="#57606a">journeys by lifecycle stage</text>
+  </g>
+</svg>
