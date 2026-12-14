@@ -2,3 +2,4 @@ insight-hub/examples/data/txn.csv
 insight-hub/examples/cube/cube.json
 __pycache__/
 product-datamart/model/raw/*.csv
+cdp-engagement/model/raw/*.csv

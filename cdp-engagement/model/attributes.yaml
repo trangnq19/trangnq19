@@ -1,0 +1,36 @@
+# The attribute registry: the contract between the datamart and the engagement platform.
+# Every column of user_profile must be listed here, in order, with its group and platform type.
+# run.py fails if the table and the registry disagree.
+#
+# group: basic | system | transaction | subscription | experience | feedback | lifecycle
+# kind:  identifier (used to match a profile) | attribute (used in segments)
+# type:  the type the engagement platform stores (STRING, NUMBER, BOOLEAN, DATE)
+
+attributes:
+  - {name: profile_key,           group: system,       kind: identifier, type: STRING,  source: datamart, meaning: "uuid once signed up, otherwise anon:<device_id>"}
+  - {name: device_id,             group: system,       kind: identifier, type: STRING,  source: app,      meaning: "stable across sign-up; used to merge an anonymous profile"}
+  - {name: user_id,               group: system,       kind: identifier, type: STRING,  source: backend,  meaning: "account id; empty before sign-up"}
+  - {name: uuid,                  group: system,       kind: identifier, type: STRING,  source: backend,  meaning: "the id the platform keys identified profiles on"}
+  - {name: push_opt_in,           group: system,       kind: attribute,  type: BOOLEAN, source: app,      meaning: "push notifications allowed"}
+  - {name: install_date,          group: system,       kind: attribute,  type: DATE,    source: app,      meaning: "first app open"}
+  - {name: signup_date,           group: system,       kind: attribute,  type: DATE,    source: backend,  meaning: "account created"}
+  - {name: last_active_date,      group: system,       kind: attribute,  type: DATE,    source: datamart, meaning: "latest app event or completed order"}
+  - {name: city,                  group: basic,        kind: attribute,  type: STRING,  source: backend,  meaning: "home city"}
+  - {name: user_type,             group: basic,        kind: attribute,  type: STRING,  source: backend,  meaning: "individual or sme"}
+  - {name: signup_source,         group: basic,        kind: attribute,  type: STRING,  source: backend,  meaning: "organic, referral or ads"}
+  - {name: order_count_7d,        group: transaction,  kind: attribute,  type: NUMBER,  source: datamart, meaning: "completed orders in the 7 days up to the snapshot"}
+  - {name: order_count_30d,       group: transaction,  kind: attribute,  type: NUMBER,  source: datamart, meaning: "completed orders in the 30 days up to the snapshot"}
+  - {name: order_count_prev_30d,  group: transaction,  kind: attribute,  type: NUMBER,  source: datamart, meaning: "completed orders in days 31 to 60 before the snapshot"}
+  - {name: gsv_30d,               group: transaction,  kind: attribute,  type: NUMBER,  source: datamart, meaning: "order value of completed orders, last 30 days"}
+  - {name: promo_order_count_7d,  group: transaction,  kind: attribute,  type: NUMBER,  source: datamart, meaning: "completed orders with a promo code, last 7 days"}
+  - {name: first_order_date,      group: transaction,  kind: attribute,  type: DATE,    source: datamart, meaning: "first completed order"}
+  - {name: last_order_date,       group: transaction,  kind: attribute,  type: DATE,    source: datamart, meaning: "latest completed order"}
+  - {name: last_bike_order_date,  group: transaction,  kind: attribute,  type: DATE,    source: datamart, meaning: "latest completed bike order"}
+  - {name: last_bulky_order_date, group: transaction,  kind: attribute,  type: DATE,    source: datamart, meaning: "latest completed bulky order"}
+  - {name: last_truck_order_date, group: transaction,  kind: attribute,  type: DATE,    source: datamart, meaning: "latest completed truck order"}
+  - {name: subscription_status,   group: subscription, kind: attribute,  type: STRING,  source: datamart, meaning: "never, active or expired on the snapshot date"}
+  - {name: subscription_end_date, group: subscription, kind: attribute,  type: DATE,    source: backend,  meaning: "end of the latest pack"}
+  - {name: has_demand_7d,         group: experience,   kind: attribute,  type: BOOLEAN, source: app,      meaning: "reached the recipient-details screen in the last 7 days"}
+  - {name: ticket_count_30d,      group: feedback,     kind: attribute,  type: NUMBER,  source: help desk, meaning: "support tickets opened, last 30 days"}
+  - {name: last_csat,             group: feedback,     kind: attribute,  type: NUMBER,  source: help desk, meaning: "latest satisfaction score given"}
+  - {name: lifecycle_stage,       group: lifecycle,    kind: attribute,  type: STRING,  source: datamart, meaning: "install_no_signup, lead, onboarding, active, declining, recent_inactive, long_inactive"}

@@ -12,6 +12,12 @@ Product growth and analytics lead in fintech, responsible for Social Payment pro
 
 How these work, the root causes behind each problem and the tech used: **[case study](case-study/)**.
 
+## Previous work
+
+| Project | What it is | Problem it solved |
+|---|---|---|
+| **[Customer data platform](cdp-engagement/)** | A CDP datamart that pushes one profile per user to an engagement platform every day, and 15 automated lifecycle journeys built on it, at an on-demand logistics company | Every audience was a one-off SQL query and a static list of user IDs |
+
 ## Impact
 
 - **One number per question.** 77 metrics, each with a single tested definition. Estimated self-serve fields went from about a third to none.
