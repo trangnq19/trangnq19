@@ -1,45 +1,62 @@
-# Customer data platform and lifecycle journeys for an on-demand delivery app
+# Customer data platform: from hand-built user lists to lifecycle journeys
 
-At an on-demand logistics company I led CRM on a project that replaced hand-built user lists with an in-house customer data platform (CDP). We built a CDP datamart in the warehouse, pushed one profile per user to an engagement platform (Insider) every day, and ran lifecycle journeys from those profiles instead of from one-off SQL.
+At an on-demand logistics company, growth came from nudging people inside the app: a push, a pop-up or a voucher at the right moment. I led CRM on the project that rebuilt how those nudges find their audience. This page walks through why it was needed, what we set out to improve, what we built and what came out of it.
 
-This folder explains how that was designed and why. The [`model/`](model/) folder is a small, runnable re-creation on synthetic data, with the same layers, the same traps and the same tests. No production code, schema or data is included.
+The [`model/`](model/) folder is a small, runnable re-creation on synthetic data. No production code, schema or data is included.
 
-## The problem
+## 1 · Why this was needed
 
-The warehouse had the data. The way it reached users did not scale:
+Business development and marketing grow orders mostly through in-app messages and discount codes. Every one of those messages needs an audience: "business users who started a booking and left", "people who use instant delivery but never tried bulky".
 
-| Pain | What it looked like |
-|---|---|
-| Every audience was a new SQL query | A business analyst wrote SQL on raw tables for each campaign, then pasted the user list into the admin portal as a **tag** |
-| Tags were static and piled up | A tag never refreshed when a user's behavior changed, and one-off tags piled up into a list nobody could manage |
-| No shared definitions | "New user" or "churning user" meant something slightly different in every team's query |
-| Touchpoint data sat unused | App events and support tickets were synced raw and never modeled, so nobody could target on them |
-| Campaigns, not journeys | Notifications and pop-ups were planned one at a time, with no follow-up when the user did or did not act |
-| Vouchers followed the calendar | Discounts went out around peak seasons instead of at the moment a user needed a nudge |
+Each audience was made by hand. An analyst wrote a fresh SQL query on raw warehouse tables, exported the user IDs and pasted them into the admin portal as a **tag**. The engagement tool then sent the message to that tag. That worked for a handful of campaigns and broke as the number grew:
 
-## The design in one picture
+- **Slow.** Every new campaign waited for a new query.
+- **Stale.** A tag was a frozen list. A user who placed an order an hour later could still get the "come back" message.
+- **Inconsistent.** "New user" or "churning user" meant something slightly different in each team's query, so two campaigns could target the same person with opposite messages.
+- **Blind to behavior.** App events and support tickets were synced raw and never modeled, so nobody could target "reached checkout and left" or "complained last week".
+- **Expensive.** Without a reliable signal of who needed a push, vouchers went out in waves around peak seasons, to everyone in a tag.
+
+The moment to fix it came with a platform change: the company was replacing its engagement tool (MoEngage) with Insider, whose segment builder can target on attributes directly. That made it possible to rebuild how audiences are made instead of carrying the tags over.
+
+## 2 · What we set out to optimize
+
+| Goal | Before | After |
+|---|---|---|
+| Time to build an audience | A new SQL query and a tag per campaign | A saved rule on shared attributes, built on the platform without SQL |
+| Freshness of an audience | Frozen when the tag was made | Re-evaluated every day as profiles change |
+| One definition per user state | Each team's own query | 27 attributes in one registry, plus one lifecycle stage every journey starts from |
+| Voucher spend | Broad waves around peak seasons | Codes tied to a moment, for example a one-hour code when a business user leaves the booking flow |
+| Message load per user | Every team sends what it likes | Three-team approval and a cap of 2 to 3 pushes per user per day |
+| Follow-up | One message, then nothing | Journeys that check what the user did and decide the next step or the exit |
+
+## 3 · The solution
 
 ![Before: app to warehouse to SQL to static tag to engagement tool. After: warehouse to CDP datamart, daily upsert to Insider, dynamic and static segments, 15 lifecycle journeys and the admin portal. Bottom: how the datamart is built from sources, groups and models](assets/architecture.svg)
 
-**Rule of the design:** an attribute is defined once, in the datamart, and every audience is a rule on attributes. Nobody builds a user list by hand any more.
+A full customer data platform (CDP) is a product of its own: a profile store, an identity service, a segment and journey interface. We did not have the team to build one. So the solution split the job in two.
 
-Three decisions carry most of the weight:
+**We built the data. We rented the interface.** The warehouse already held every source, so we built a **CDP datamart** there: one profile per user, with attributes grouped as basic, system, transaction, experience and feedback data, all computed the same way every day. Insider became the CDP's interface: business owners look up a profile, build a segment and design a journey there, without SQL.
 
-1. **Build the data, rent the interface.** A full CDP needs a UI, an identity service and a backend. We built only the datamart and used the engagement platform as the CDP's UI: profile lookup, segment builder, journey builder and reporting.
-2. **Push profiles, not lists.** The datamart sends a daily delta of changed profiles through the platform's upsert API. Segments become rules the platform re-evaluates every day, so an audience is never stale.
-3. **Two ways in, one profile.** Warehouse data arrives by API; app behavior arrives through the platform's SDK from the moment of install. Both land on the same profile, and an anonymous install is merged into the user when they sign up.
+How it runs every day:
 
-## What changed
+1. The datamart rebuilds every profile as of yesterday.
+2. It compares the result with the day before and sends only the profiles that changed to Insider through its upsert API.
+3. Insider's SDK in the app adds behavior from the moment of install, before an account exists. When the person signs up, the anonymous profile is merged into the user.
+4. Segments are saved rules on those attributes, so Insider re-evaluates them as profiles change. The admin portal reads the same segments to hand out vouchers, so nobody makes a tag.
+5. Fifteen lifecycle journeys start from those segments: install to sign-up, first orders, cross-sell to other services, subscription, and a declining-orders journey that acts before the user uninstalls.
+6. A reverse pipeline, the next step after launch, brings what Insider sent back to the warehouse, so journey results sit next to orders in the same reports.
 
-| Before | After |
-|---|---|
-| One SQL query and one static tag per campaign | Segments are saved rules on shared attributes, refreshed daily |
-| Each team's own definition of a user state | 27 attributes in one registry, with a lifecycle stage every journey starts from |
-| App events and support tickets unused | Grouped into experience and feedback attributes, usable in any rule |
-| One-off notifications | 15 lifecycle journeys designed across 7 customer stages, each with follow-up steps |
-| Vouchers tied to the calendar | Vouchers tied to behavior, for example a one-hour code when a business user leaves the booking flow |
-| No shared rules for in-app messages | Three-team approval, a D-2 / D-1 lead time and a cap of 2 to 3 notifications per user per day |
-| No view of what happened on the platform | A reverse pipeline, the next step after launch, brings platform data back to the warehouse for reporting and reconciliation |
+The technical design, the traps in the data and the tests that keep them fixed are in **[CDP datamart](docs/01-cdp-datamart.md)**.
+
+## 4 · Results
+
+What the project delivered:
+
+- **The daily pipeline from warehouse to Insider ran in production**, and segments built on the platform replaced hand-made tags for in-app messages and vouchers.
+- **One attribute registry** that marketing, business development and CRM target on, instead of one query per team.
+- **15 lifecycle journeys** designed across 7 customer stages, each with an entry rule, follow-up steps and an exit; some went live first and the rest waited for the data they needed.
+- **One process for in-app messages:** three approvers, a 2-day lead time for pushes and 1 day for pop-ups, and a daily cap per user.
+- **A way to measure what a nudge is worth.** The declining-orders journey was tested as a 2×2 (message or not, discount or not) on 440 users, so the effect of the message and of the voucher could be read separately instead of being credited together. The design is in [journeys and experiments](docs/03-journeys-and-experiments.md).
 
 ## Run it
 
