@@ -1,7 +1,7 @@
 """Build the CDP model for two snapshot dates in DuckDB, test it, and print the daily upsert.
 
     pip install duckdb pyyaml
-    python cdp-engagement/run.py
+    python customer-data-platform/run.py
 
 Each .sql file becomes a table named after the file (without its number prefix).
 Each test returns the rows that break a rule; an empty result is a pass.

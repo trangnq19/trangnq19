@@ -1,6 +1,6 @@
 """Break the CDP model on purpose, one trap at a time, and check that a named test fails.
 
-    python cdp-engagement/mutation_check.py
+    python customer-data-platform/mutation_check.py
 
 A test suite that always passes proves little. Each mutation below undoes one fix
 from the model; the run passes only if the expected test catches it.

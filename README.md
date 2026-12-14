@@ -9,22 +9,18 @@ Product growth and analytics lead in fintech, responsible for Social Payment pro
 | **Product datamart** | One tested definition per metric, rebuilt daily | Metrics did not agree across reports |
 | **Insight Hub** | Numbers and user research in one place, in an app or through an AI assistant | Numbers and research lived apart |
 | **Business outputs** | Monitor view, CRM growth segmentation and MAU forecast, all read from the datamart | Manual reporting; each output had its own numbers |
+| **Customer data platform** | One profile per user, pushed daily from a CDP datamart to an engagement platform, with 15 lifecycle journeys built on it (previous role, on-demand logistics) | Every audience was a one-off SQL query and a static list of user IDs |
 
-How these work, the root causes behind each problem and the tech used: **[case study](case-study/)**.
-
-## Previous work
-
-| Project | What it is | Problem it solved |
-|---|---|---|
-| **[Customer data platform](cdp-engagement/)** | A CDP datamart that pushes one profile per user to an engagement platform every day, and 15 automated lifecycle journeys built on it, at an on-demand logistics company | Every audience was a one-off SQL query and a static list of user IDs |
+How the first three work, the root causes behind each problem and the tech used: **[case study](case-study/)**. How the customer data platform was designed: **[customer data platform](customer-data-platform/)**.
 
 ## Impact
 
 - **One number per question.** 77 metrics, each with a single tested definition. Estimated self-serve fields went from about a third to none.
 - **Faster and hands-off.** The heaviest daily step went from over 30 minutes to under 5. Reporting refreshes with zero manual steps, and a failed check never reaches viewers.
 - **Research that can be reused.** 140 reviewed insights in one searchable store, each with its source.
+- **Audiences without hand-built lists.** 27 shared attributes in one registry and 15 lifecycle journeys replaced one SQL query and one static tag per campaign; the daily sync sends only changed profiles.
 - **Analysis that changed decisions.** Six cases where the first reading was wrong and the second cut changed what was done, for example a reminder audience cut to the quarter that can respond: **[analysis case studies](analysis/)**.
 
 ## Stack
 
-`BigQuery SQL` · `Airflow` · `Python` · `TypeScript / React` · `Express` · `Postgres` · `Vercel` · `MCP`
+`BigQuery SQL` · `Airflow` · `Python` · `TypeScript / React` · `Express` · `Postgres` · `Vercel` · `MCP` · `Insider`

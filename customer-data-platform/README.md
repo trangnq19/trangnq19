@@ -45,7 +45,7 @@ Three decisions carry most of the weight:
 
 ```bash
 pip install duckdb pyyaml
-python cdp-engagement/run.py
+python customer-data-platform/run.py
 ```
 
 It generates synthetic raw tables that contain the traps, builds the profile for two consecutive days, runs the tests, and prints the daily upsert and the segment sizes:
@@ -72,7 +72,7 @@ orders in the last 30 days: naive query on the raw log vs the profile
 ## Do the tests actually test anything?
 
 ```bash
-python cdp-engagement/mutation_check.py
+python customer-data-platform/mutation_check.py
 ```
 
 The script undoes one fix at a time and checks that a named test fails:
