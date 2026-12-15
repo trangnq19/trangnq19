@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Combinations to pre-compute by number of dimensions: full cube grows as 2 to the n, capping depth at 3 grows slowly; for 8 dimensions 93 instead of 256</title>
+  <rect width="900" height="400" fill="#ffffff"/>
+  <text x="20" y="28" font-size="12" fill="#57606a" font-weight="600" letter-spacing=".06em">COMBINATIONS TO PRE-COMPUTE</text>
+  <rect x="560" y="16" width="12" height="12" rx="2" fill="#d0d7de"/><text x="578" y="27" font-size="12.5" fill="#1f2328">full cube, 2ⁿ</text>
+  <rect x="680" y="16" width="12" height="12" rx="2" fill="#0969da"/><text x="698" y="27" font-size="12.5" fill="#1f2328">depth capped at k = 3</text>
+  <line x1="80" y1="320.0" x2="880" y2="320.0" stroke="#eaeef2"/><text x="72" y="324.0" text-anchor="end" font-size="11.5" fill="#57606a">0</text>
+  <line x1="80" y1="260.0" x2="880" y2="260.0" stroke="#eaeef2"/><text x="72" y="264.0" text-anchor="end" font-size="11.5" fill="#57606a">64</text>
+  <line x1="80" y1="200.0" x2="880" y2="200.0" stroke="#eaeef2"/><text x="72" y="204.0" text-anchor="end" font-size="11.5" fill="#57606a">128</text>
+  <line x1="80" y1="140.0" x2="880" y2="140.0" stroke="#eaeef2"/><text x="72" y="144.0" text-anchor="end" font-size="11.5" fill="#57606a">192</text>
+  <line x1="80" y1="80.0" x2="880" y2="80.0" stroke="#eaeef2"/><text x="72" y="84.0" text-anchor="end" font-size="11.5" fill="#57606a">256</text>
+  <rect x="94" y="316.2" width="34" height="3.8" fill="#d0d7de"/>
+  <rect x="132" y="316.2" width="34" height="3.8" fill="#0969da"/>
+  <text x="111.0" y="310.2" text-anchor="middle" font-size="11.5" fill="#57606a">4</text>
+  <text x="149.0" y="310.2" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0969da">4</text>
+  <text x="130" y="340" text-anchor="middle" font-size="12.5" fill="#1f2328">2</text>
+  <rect x="204" y="312.5" width="34" height="7.5" fill="#d0d7de"/>
+  <rect x="242" y="312.5" width="34" height="7.5" fill="#0969da"/>
+  <text x="221.0" y="306.5" text-anchor="middle" font-size="11.5" fill="#57606a">8</text>
+  <text x="259.0" y="306.5" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0969da">8</text>
+  <text x="240" y="340" text-anchor="middle" font-size="12.5" fill="#1f2328">3</text>
+  <rect x="314" y="305.0" width="34" height="15.0" fill="#d0d7de"/>
+  <rect x="352" y="305.9" width="34" height="14.1" fill="#0969da"/>
+  <text x="331.0" y="299.0" text-anchor="middle" font-size="11.5" fill="#57606a">16</text>
+  <text x="369.0" y="299.9" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0969da">15</text>
+  <text x="350" y="340" text-anchor="middle" font-size="12.5" fill="#1f2328">4</text>
+  <rect x="424" y="290.0" width="34" height="30.0" fill="#d0d7de"/>
+  <rect x="462" y="295.6" width="34" height="24.4" fill="#0969da"/>
+  <text x="441.0" y="284.0" text-anchor="middle" font-size="11.5" fill="#57606a">32</text>
+  <text x="479.0" y="289.6" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0969da">26</text>
+  <text x="460" y="340" text-anchor="middle" font-size="12.5" fill="#1f2328">5</text>
+  <rect x="534" y="260.0" width="34" height="60.0" fill="#d0d7de"/>
+  <rect x="572" y="280.6" width="34" height="39.4" fill="#0969da"/>
+  <text x="551.0" y="254.0" text-anchor="middle" font-size="11.5" fill="#57606a">64</text>
+  <text x="589.0" y="274.6" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0969da">42</text>
+  <text x="570" y="340" text-anchor="middle" font-size="12.5" fill="#1f2328">6</text>
+  <rect x="644" y="200.0" width="34" height="120.0" fill="#d0d7de"/>
+  <rect x="682" y="260.0" width="34" height="60.0" fill="#0969da"/>
+  <text x="661.0" y="194.0" text-anchor="middle" font-size="11.5" fill="#57606a">128</text>
+  <text x="699.0" y="254.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0969da">64</text>
+  <text x="680" y="340" text-anchor="middle" font-size="12.5" fill="#1f2328">7</text>
+  <rect x="754" y="80.0" width="34" height="240.0" fill="#d0d7de"/>
+  <rect x="792" y="232.8" width="34" height="87.2" fill="#0969da"/>
+  <text x="771.0" y="74.0" text-anchor="middle" font-size="11.5" fill="#57606a">256</text>
+  <text x="809.0" y="226.8" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0969da">93</text>
+  <text x="790" y="340" text-anchor="middle" font-size="12.5" fill="#1f2328">8</text>
+  <line x1="80" y1="320" x2="880" y2="320" stroke="#57606a"/>
+  <text x="480.0" y="364" text-anchor="middle" font-size="12.5" fill="#57606a">dimensions a user can drag on one table</text>
+  <text x="880" y="388" text-anchor="end" font-size="12" fill="#57606a">8 dimensions: 1 + 8 + 28 + 56 = 93 combinations, all in one GROUPING SETS scan</text>
+</svg>

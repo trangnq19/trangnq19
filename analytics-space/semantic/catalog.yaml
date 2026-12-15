@@ -1,0 +1,42 @@
+# The semantic catalog: what a business user can drag, and how each value may be combined.
+#
+# A table exposes a few semantic fields on top of its raw columns. Each field says which
+# zone it may go to (value, row, header, filter). Each value is a (field, aggregation) pair,
+# and additivity belongs to the pair, not the field: COUNT(txn_id) adds up, COUNT(DISTINCT txn_id) does not.
+#
+# k is the deepest combination of dimensions that is pre-computed. A table with k >= its number of
+# dimensions gets the full cube.
+
+tables:
+  transaction:
+    label: Transactions
+    source: data/txn.csv
+    k: 3
+    dimensions:
+      month:     {label: Month,     zones: [row, header]}
+      rail:      {label: Rail,      zones: [header, filter],      meaning: "money in from the wallet or a bank"}
+      user_type: {label: User type, zones: [row, header],         meaning: "new, retained or reactivated this month"}
+      action:    {label: Action,    zones: [row, filter]}
+      role:      {label: Role,      zones: [row]}
+      status:    {label: Status,    zones: [header, filter]}
+    values:
+      - {id: active_users,  label: Active users,     field: user_id,     agg: distinct, additive: false}
+      - {id: tpv_in,        label: TPV in,           field: amount_in,   agg: sum,      additive: true}
+      - {id: tpv_out,       label: TPV out,          field: amount_out,  agg: sum,      additive: true}
+      - {id: transactions,  label: Transactions,     field: txn_id,      agg: distinct, additive: false}
+      - {id: txn_rows,      label: Transaction rows, field: txn_id,      agg: count,    additive: true,
+         note: "counts raw rows; bank top-ups are logged twice, so this is shown next to Transactions on purpose"}
+      - {id: receivers,     label: Receivers,        field: receiver_id, agg: distinct, additive: false}
+      - {id: avg_amount,    label: Average amount,   field: amount,      agg: avg,      additive: parts,
+         note: "stored as (sum, count) so it can be rolled up correctly"}
+
+  account_profile:
+    label: Account profile
+    source: data/accounts.csv
+    k: 3
+    dimensions:
+      account_type: {label: Account type, zones: [row, header, filter]}
+      size_bucket:  {label: Size,         zones: [row, header, filter]}
+    values:
+      - {id: accounts, label: Accounts, field: account_id, agg: distinct, additive: false}
+      - {id: owners,   label: Owners,   field: owner_id,   agg: distinct, additive: false}

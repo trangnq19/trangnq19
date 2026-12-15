@@ -3,3 +3,5 @@ insight-hub/examples/cube/cube.json
 __pycache__/
 product-datamart/model/raw/*.csv
 customer-data-platform/model/raw/*.csv
+analytics-space/data/*.csv
+analytics-space/cubes/

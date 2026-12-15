@@ -3,7 +3,7 @@
 Insight Hub is an internal data product I designed and built end to end while leading product growth and analytics for Social Payment products at a fintech company. It puts three things in one place:
 
 1. **User Insight Hub**: interviews, surveys and research findings, stored as structured, citable insights.
-2. **Semantic Cube Space**: drag-and-drop pivoting for product and growth teams, served from pre-computed cubes, with no estimated numbers.
+2. **Semantic Cube Space**: drag-and-drop pivoting for product and growth teams, served from pre-computed cubes, with no estimated numbers. Its full technical write-up is a project of its own: **[Analytics Space](../analytics-space/)**.
 3. **Product Dashboard**: a daily, self-refreshing performance dashboard with comparable time windows and a quality gate in front of every deploy.
 
 This folder is a write-up of the architecture and the core mechanisms. It contains **no production code and no company data**. Every number in it is synthetic, and every code sample was rewritten from scratch against a made-up schema so the ideas can be run and inspected.

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Analytics space screen, re-drawn with synthetic numbers: a field panel on the left with time view, selected tables and semantic fields by zone; on the right a pivot of active users by month and rail, filtered to successful transactions, with totals read from the cube; below, a four-dimension pivot that shows no number and the reason</title>
+  <rect width="1280" height="640" fill="#ffffff"/>
+  <rect x="10" y="10" width="1260" height="620" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <!-- top bar -->
+  <g font-size="12" fill="#57606a" font-weight="600" letter-spacing=".06em"><text x="34" y="44">DATA CATALOG</text></g>
+  <rect x="140" y="26" width="140" height="28" rx="14" fill="#0969da"/>
+  <text x="210" y="45" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">Analytics space</text>
+  <rect x="300" y="26" width="76" height="28" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="338" y="45" text-anchor="middle" font-size="12.5" fill="#1f2328">Table 1</text>
+  <rect x="386" y="26" width="76" height="28" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="424" y="45" text-anchor="middle" font-size="12.5" fill="#57606a">Table 2</text>
+  <text x="480" y="45" font-size="12.5" fill="#57606a">＋ New table</text>
+
+  <!-- left panel -->
+  <rect x="26" y="70" width="300" height="544" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <g font-size="11" fill="#57606a" font-weight="600" letter-spacing=".06em">
+    <text x="44" y="96">TIME VIEW</text><text x="44" y="200">SELECTED TABLES · MAX 2</text><text x="44" y="290">SEMANTIC FIELDS</text>
+  </g>
+  <rect x="44" y="106" width="264" height="30" rx="15" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="47" y="109" width="130" height="24" rx="12" fill="#ffffff" stroke="#54aeff"/>
+  <text x="112" y="125" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0969da">By month</text>
+  <text x="242" y="125" text-anchor="middle" font-size="12.5" fill="#57606a">By day</text>
+  <text x="44" y="162" font-size="12.5" fill="#1f2328">2025-01 → 2025-06</text>
+  <text x="44" y="178" font-size="11.5" fill="#57606a">6 months in the cube</text>
+  <rect x="44" y="208" width="264" height="30" rx="8" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="56" y="228" font-size="13" font-weight="600" fill="#1f2328">Transactions</text>
+  <text x="296" y="228" text-anchor="end" font-size="11.5" fill="#57606a">6 dims · k=3</text>
+  <rect x="44" y="244" width="264" height="30" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="56" y="264" font-size="13" fill="#1f2328">Account profile</text>
+  <text x="296" y="264" text-anchor="end" font-size="11.5" fill="#57606a">2 dims · full</text>
+
+  <g font-size="11" fill="#57606a" font-weight="600">
+    <text x="44" y="314">VALUE</text><text x="44" y="430">ROW</text><text x="44" y="496">HEADER</text><text x="44" y="562">FILTER</text>
+  </g>
+  <g font-size="12" fill="#1f2328">
+    <rect x="44" y="322" width="126" height="24" rx="12" fill="#fff8c5" stroke="#d4a72c"/><text x="56" y="338">Σ Active users</text>
+    <rect x="178" y="322" width="80" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="190" y="338">Σ TPV in</text>
+    <rect x="44" y="352" width="90" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="56" y="368">Σ TPV out</text>
+    <rect x="142" y="352" width="110" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="154" y="368">Σ Transactions</text>
+    <rect x="44" y="382" width="98" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="56" y="398">Σ Receivers</text>
+    <rect x="150" y="382" width="120" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="162" y="398">Σ Avg amount</text>
+    <rect x="44" y="438" width="74" height="24" rx="12" fill="#fff8c5" stroke="#d4a72c"/><text x="56" y="454">◫ Month</text>
+    <rect x="126" y="438" width="92" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="138" y="454">◫ User type</text>
+    <rect x="226" y="438" width="74" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="238" y="454">◫ Role</text>
+    <rect x="44" y="504" width="66" height="24" rx="12" fill="#fff8c5" stroke="#d4a72c"/><text x="56" y="520">◫ Rail</text>
+    <rect x="118" y="504" width="74" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="130" y="520">◫ Status</text>
+    <rect x="44" y="570" width="74" height="24" rx="12" fill="#fff8c5" stroke="#d4a72c"/><text x="56" y="586">◫ Status</text>
+    <rect x="126" y="570" width="74" height="24" rx="12" fill="#ffffff" stroke="#d0d7de"/><text x="138" y="586">◫ Action</text>
+  </g>
+
+  <!-- drop zones -->
+  <g font-size="11" fill="#57606a" font-weight="600" letter-spacing=".06em">
+    <text x="350" y="96">ROWS</text><text x="560" y="96">HEADER</text><text x="770" y="96">VALUE</text><text x="980" y="96">FILTER</text>
+  </g>
+  <g stroke="#d0d7de" fill="#ffffff">
+    <rect x="350" y="104" width="196" height="34" rx="8" stroke-dasharray="4 3"/>
+    <rect x="560" y="104" width="196" height="34" rx="8" stroke-dasharray="4 3"/>
+    <rect x="770" y="104" width="196" height="34" rx="8" stroke-dasharray="4 3"/>
+    <rect x="980" y="104" width="270" height="34" rx="8" stroke-dasharray="4 3"/>
+  </g>
+  <g font-size="12.5" fill="#1f2328">
+    <rect x="358" y="110" width="80" height="22" rx="11" fill="#ddf4ff" stroke="#54aeff"/><text x="370" y="125">Month</text>
+    <rect x="568" y="110" width="70" height="22" rx="11" fill="#ddf4ff" stroke="#54aeff"/><text x="580" y="125">Rail</text>
+    <rect x="778" y="110" width="168" height="22" rx="11" fill="#fff8c5" stroke="#d4a72c"/><text x="790" y="125">Active users · distinct</text>
+    <rect x="988" y="110" width="170" height="22" rx="11" fill="#ddf4ff" stroke="#54aeff"/><text x="1000" y="125">Status is success</text>
+  </g>
+
+  <!-- pivot card -->
+  <rect x="350" y="156" width="900" height="290" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="366" y="168" width="88" height="22" rx="11" fill="#dafbe1" stroke="#4ac26b"/>
+  <text x="410" y="183" text-anchor="middle" font-size="12" font-weight="600" fill="#1a7f37">✓ Exact</text>
+  <text x="466" y="183" font-size="12" fill="#57606a">combination {month, rail, status} read from the cube · 3 of k=3 dimensions</text>
+  <rect x="1040" y="168" width="196" height="22" rx="11" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="1138" y="183" text-anchor="middle" font-size="12" fill="#1f2328">◉ Distinct total  ⇄  Sum of rows</text>
+
+  <g font-size="12.5" fill="#57606a" font-weight="600">
+    <text x="380" y="220">Month</text>
+    <text x="700" y="220" text-anchor="end">bank</text><text x="880" y="220" text-anchor="end">wallet</text><text x="1080" y="220" text-anchor="end">Total</text>
+  </g>
+  <line x1="366" y1="230" x2="1234" y2="230" stroke="#d0d7de"/>
+  <g font-size="13" fill="#1f2328">
+    <text x="380" y="254">2025-01</text><text x="700" y="254" text-anchor="end">167</text><text x="880" y="254" text-anchor="end">283</text><text x="1080" y="254" text-anchor="end">338</text>
+    <text x="380" y="280">2025-02</text><text x="700" y="280" text-anchor="end">330</text><text x="880" y="280" text-anchor="end">589</text><text x="1080" y="280" text-anchor="end">685</text>
+    <text x="380" y="306">2025-03</text><text x="700" y="306" text-anchor="end">523</text><text x="880" y="306" text-anchor="end">929</text><text x="1080" y="306" text-anchor="end">1,080</text>
+    <text x="380" y="332">2025-04</text><text x="700" y="332" text-anchor="end">671</text><text x="880" y="332" text-anchor="end">1,239</text><text x="1080" y="332" text-anchor="end">1,437</text>
+    <text x="380" y="358">2025-05</text><text x="700" y="358" text-anchor="end">866</text><text x="880" y="358" text-anchor="end">1,629</text><text x="1080" y="358" text-anchor="end">1,882</text>
+    <text x="380" y="384">2025-06</text><text x="700" y="384" text-anchor="end">1,155</text><text x="880" y="384" text-anchor="end">2,050</text><text x="1080" y="384" text-anchor="end">2,388</text>
+  </g>
+  <line x1="366" y1="396" x2="1234" y2="396" stroke="#d0d7de"/>
+  <g font-size="13" font-weight="700" fill="#1f2328">
+    <text x="380" y="420">Total</text><text x="700" y="420" text-anchor="end">2,622</text><text x="880" y="420" text-anchor="end">3,657</text><text x="1080" y="420" text-anchor="end">3,921</text>
+  </g>
+  <g font-size="11.5" fill="#57606a">
+    <text x="1096" y="254">← row total from</text><text x="1096" y="268">{month, status}</text>
+    <text x="1096" y="410">← grand total from</text><text x="1096" y="424">{status}, not a sum</text>
+    <text x="560" y="438" text-anchor="middle">column totals read from {rail, status}</text>
+  </g>
+
+  <!-- blank card -->
+  <rect x="350" y="462" width="900" height="152" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="366" y="490" font-size="12.5" fill="#57606a">Table 2 · Rows: Month × User type · Header: Rail · Value: Active users · Filter: Status is success</text>
+  <rect x="366" y="504" width="120" height="22" rx="11" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="426" y="519" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2328">— No number</text>
+  <text x="498" y="519" font-size="12.5" fill="#1f2328">4 dimensions; the cube pre-computes combinations up to 3.</text>
+  <text x="366" y="556" font-size="12.5" fill="#57606a">Removing any one field brings the pivot back inside the cube: {month, user_type, status} or {month, user_type, rail}</text>
+  <text x="366" y="578" font-size="12.5" fill="#57606a">or {month, rail, status} are all pre-computed. The engine never fills the gap with an estimate.</text>
+  <text x="1234" y="604" text-anchor="end" font-size="11" fill="#57606a">Synthetic numbers from analytics-space/run.py</text>
+</svg>

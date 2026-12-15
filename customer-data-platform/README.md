@@ -1,6 +1,6 @@
 # Customer data platform: from hand-built user lists to lifecycle journeys
 
-At an on-demand logistics company, growth came from nudging people inside the app: a push, a pop-up or a voucher at the right moment. I led CRM on the project that rebuilt how those nudges find their audience. This page walks through why it was needed, what we set out to improve, what we built and what came out of it.
+At [Ahamove](https://www.ahamove.com/), an on-demand delivery company in Vietnam serving individuals and small and medium businesses (SMEs), growth came from nudging people inside the app: a push, a pop-up or a voucher at the right moment. I led CRM on the project that rebuilt how those nudges find their audience. This page walks through why it was needed, what we set out to improve, what we built and what came out of it.
 
 The [`model/`](model/) folder is a small, runnable re-creation on synthetic data. No production code, schema or data is included.
 
@@ -50,7 +50,18 @@ The technical design, the traps in the data and the tests that keep them fixed a
 
 ## 4 · Results
 
-What the project delivered:
+### Published impact
+
+Insider, the engagement platform, published the results as a case study: **[How Ahamove achieved a 10x CR increase and 6,500 incremental orders in two weeks](https://insiderone.com/case-studies/ahamove/)**. Both stories run on the pieces described above: segments fed by the datamart through the upsert API, and journeys on push and in-app messages.
+
+| Story | What was done | Published result |
+|---|---|---|
+| Limited-time promotions | Segments updated through the upsert API; a journey of push and in-app messages reminding each user of the voucher codes available to them during the promotion | **10× uplift in CR** · **6,500 incremental orders in two weeks** |
+| Declining SME customers | SME segments built on orders in the current month and vouchers used; push with advanced voucher templates in a journey; A/B tested to measure uplift | **2× push CTR** · **1,200 orders recovered in one month** · **30% churn recovery rate** · **2% uplift in overall CR** |
+
+The second story is the declining-orders journey in [lifecycle architects](docs/02-lifecycle-architects.md), and its test design is in [journeys and experiments](docs/03-journeys-and-experiments.md). Figures are as published by the vendor.
+
+### What the project delivered
 
 - **The daily pipeline from warehouse to Insider ran in production**, and segments built on the platform replaced hand-made tags for in-app messages and vouchers.
 - **One attribute registry** that marketing, business development and CRM target on, instead of one query per team.

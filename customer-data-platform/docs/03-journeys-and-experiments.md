@@ -63,3 +63,5 @@ The declining-users journey combines a message with a discount. If orders recove
 - Whether they reinforce each other: (group 3 − group 4) − (group 2 − group 1).
 
 The test ran for 7 days, measured on order value and order count. With about 110 users per group it can only detect large differences, so it was read as a direction for the next test, not a final answer.
+
+The [published case study](https://insiderone.com/case-studies/ahamove/) reports the SME declining-orders journey, with segments on orders this month and vouchers used, push with voucher templates and A/B testing: 2× push CTR, 1,200 orders recovered in one month and a 30% churn recovery rate.
